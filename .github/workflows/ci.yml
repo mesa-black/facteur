@@ -20,3 +20,30 @@ jobs:
       -
         name: Run the checks
         run: make test ENGINE=docker
+
+  cryptography:
+    name: Cryptography in the source
+    runs-on: ubuntu-26.04
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v7
+      -
+        name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: sodium, openssl, json
+          coverage: none
+      -
+        # A tag, not a branch: this decides whether the build passes.
+        name: Get Sablier
+        run: git clone --depth 1 --branch v0.19.0 https://github.com/mesa-black/sablier.git "$RUNNER_TEMP/sablier"
+      -
+        name: Inventory the cryptography
+        run: |
+          php "$RUNNER_TEMP/sablier/bin/sablier" scan . \
+            --baseline=.sablier/baseline.json \
+            --out="$RUNNER_TEMP/report.html" \
+            --lang=en \
+            --no-probe

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sablier — Facteur</title>
+<style>:root{--ink:#16181d;--muted:#5d6470;--paper:#fbfaf8;--line:#e5e2dc;--bad:#a3281f;--warn:#9a5b10;--ok:#1d6b4f;--cool:#2a4c7d;--sand:#c8a44a}
+@media (prefers-color-scheme:dark){:root{--ink:#e8e6e1;--muted:#9aa0aa;--paper:#14161a;--line:#2b2f36;
+    --bad:#e0685c;--warn:#d69a4a;--ok:#5fbb92;--cool:#7aa2d8}
+    /* The browser's own link blue reads badly on the dark paper: the
+       warm orange of the warnings instead. */
+    a{color:var(--warn)}}
+*{box-sizing:border-box}
+body{margin:0;padding:2.5rem 1.25rem 4rem;background:var(--paper);color:var(--ink);
+     font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+     max-width:52rem;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
+       border-bottom:2px solid var(--ink);padding-bottom:.6rem;margin-bottom:2rem}
+.build{font-weight:400;font-size:.62em;letter-spacing:.04em;opacity:.55;vertical-align:.12em}
+.brand{font-weight:700;letter-spacing:.22em;font-size:.95rem}
+.meta{color:var(--muted);font-size:.82rem}
+.headline{font-size:1.5rem;line-height:1.32;font-weight:500;margin:0 0 .8rem;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 2.4rem;font-size:.92rem}
+h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+   margin:2.6rem 0 1rem;font-weight:600}
+.count{background:var(--ink);color:var(--paper);border-radius:2px;padding:.05em .45em;font-size:.9em;letter-spacing:0}
+.timeline .chart{position:relative;border-left:1px solid var(--line);padding:1.8rem 0 .4rem}
+.mark{position:absolute;top:0;bottom:0;border-left:1px dashed var(--muted);padding-left:.4rem}
+.mark.expiry{border-left:2px solid var(--bad)}
+.mark span{font-size:.68rem;color:var(--muted);line-height:1.2;display:block}
+.mark.expiry span{color:var(--bad)}
+.row{display:grid;grid-template-columns:9rem 1fr 4rem;gap:.6rem;align-items:center;margin:.35rem 0}
+.lbl{font-size:.8rem;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{background:#00000008;height:14px;border-radius:2px;position:relative}
+.bar{height:100%;background:var(--cool);border-radius:2px}
+.bar.over{background:var(--bad)}
+.yrs{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend{font-size:.8rem;color:var(--muted);margin:.8rem 0 0}
+.crossings{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:.9rem}
+.crossings h3{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.crossings ul{margin:0;padding-left:1.1rem;font-size:.88rem}
+.crossings li{margin:.2rem 0}
+.crossings li.past{color:var(--bad)}
+article{border-top:1px solid var(--line);padding:1rem 0}
+article h3{margin:0 0 .3rem;font-size:1rem;font-weight:600;display:flex;gap:.55rem;align-items:baseline;flex-wrap:wrap}
+.dom{font-weight:400;color:var(--muted);font-size:.82rem}
+.conf{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);border:1px solid currentColor;border-radius:2px;padding:.05em .35em}
+.loc{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:var(--muted)}
+pre{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;background:#00000006;border:1px solid var(--line);
+    border-radius:2px;padding:.5rem .6rem;overflow-x:auto;margin:.5rem 0}
+article p{margin:.4rem 0 0}
+.detail{color:var(--muted)}
+.fix{margin-top:.5rem;font-size:.85rem}
+.fix span{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-right:.4rem}
+.verdict.compromised h2 .count,.verdict.urgent h2 .count{background:var(--bad)}
+.verdict.migrate h2 .count{background:var(--warn)}
+.absences{margin-top:1.2rem}
+code{word-break:break-all}
+.blind{border:1px solid var(--line);border-radius:3px;padding:1.1rem 1.3rem;margin-top:3rem;background:#00000004}
+.blind h2{margin-top:0}
+.blind ul{margin:0;padding-left:1.1rem}
+.blind li{margin-bottom:.4rem}
+.blind p{color:var(--muted);font-size:.85rem;margin:.9rem 0 0}
+.about{border-left:2px solid var(--sand);padding:.1rem 0 .1rem 1rem;margin:0 0 2rem;
+       color:var(--muted);font-size:.88rem;line-height:1.55;
+       text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:34rem){.about{text-align:left;hyphens:manual}}
+.about strong{color:var(--ink)}
+.stale{color:var(--warn)}
+.projection{border:1px solid var(--warn);color:var(--warn);border-radius:3px;
+            padding:.6rem .85rem;margin:0 0 1.4rem;font-size:.86rem}
+.imported{border:1px solid var(--cool);color:var(--cool);border-radius:3px;
+          padding:.6rem .85rem;margin:0 0 1.4rem;font-size:.86rem}
+.probe{border-top:1px solid var(--line);padding:.9rem 0}
+.probe h3{margin:0 0 .5rem;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;font-weight:600}
+.probe dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.35rem 1.2rem}
+.probe dt{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.probe dd{margin:0 0 .3rem;font-size:.88rem;font-variant-numeric:tabular-nums}
+.probe-notes{margin:.7rem 0 0;padding-left:1.1rem;font-size:.82rem;color:var(--warn)}
+.summary details{border-top:1px solid var(--line);padding:.6rem 0}
+.summary summary{cursor:pointer;font-size:.92rem}
+.summary .dom{margin-left:.4rem}
+.files{margin:.6rem 0 0;padding-left:1.1rem;font-family:ui-monospace,Menlo,monospace;font-size:.74rem;color:var(--muted)}
+.seal{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.seal dl,.probe dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.35rem 1.2rem}
+.seal dt{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.seal dd{margin:0 0 .3rem;font-size:.84rem;word-break:break-all}
+.seal code{font-family:var(--mono,ui-monospace,Menlo,monospace);font-size:.82em}
+.seal-sky{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.3rem;margin:1.3rem 0 0}
+.seal-sky svg{flex:none;width:13rem;height:13rem}
+.seal-sky figcaption{flex:1 1 17rem;font-size:.8rem;color:var(--muted)}
+.seal-sky strong{color:var(--ink,inherit);font-size:.95rem;letter-spacing:.03em}
+.seal-sky-label{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}
+.seal-sky code{word-break:break-all}
+.seal-caveat{border-left:2px solid var(--warn);padding-left:.9rem;color:var(--warn);
+             font-size:.84rem;margin:.9rem 0 0;text-align:justify;hyphens:auto}
+.fp{margin-top:.8rem;font-size:.84rem}
+.fp summary{cursor:pointer;color:var(--muted)}
+.fp summary code{font-size:.92em}
+.fp p{margin:.7rem 0 .2rem}
+.fp-lead{color:var(--muted)}
+.fp-cli{color:var(--muted)}
+.fp-legend{border:1px solid var(--line);border-radius:3px;padding:1.1rem 1.3rem;margin-top:2.6rem;font-size:.86rem}
+.fp-legend h2{margin-top:0}
+.fp-legend p{margin:.8rem 0 .2rem}
+.fp-legend pre{margin:.5rem 0}
+pre.recipe{white-space:pre;overflow-x:auto;line-height:1.5}
+.fp-note{color:var(--muted)}
+.verdict.accepted .count{background:var(--muted)}
+article.accepted h3{opacity:.85}
+.plan{margin-top:3rem;border-top:2px solid var(--ink);padding-top:1.2rem}
+.plan ol{margin:1.4rem 0 0;padding-left:0;list-style:none;counter-reset:step}
+.plan li{counter-increment:step;position:relative;padding:0 0 1.5rem 2.6rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.plan li::before{content:counter(step);position:absolute;left:0;top:1rem;
+                 font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:700;color:var(--sand)}
+.plan h3{margin:0 0 .35rem;font-size:1.02rem;font-weight:600}
+.plan p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.share{margin:1.4rem 0 .3rem!important}
+.share a{display:inline-block;border:1px solid var(--accent-line,var(--ink));border-radius:3px;
+         padding:.45rem .9rem;text-decoration:none;color:var(--ink);font-size:.88rem}
+.share a:hover{background:var(--ink);color:var(--paper)}
+.share-note{color:var(--muted);font-size:.78rem;margin:0!important}
+@media (max-width:34rem){.plan p{text-align:left;hyphens:manual}}
+.share-text{margin:.5rem 0 0}
+.share-text summary{color:var(--muted);font-size:.78rem;cursor:pointer}
+.share-text pre{white-space:pre-wrap;font-size:.8rem;background:#00000008;
+                border-radius:3px;padding:.7rem .9rem;margin:.5rem 0 0;
+                user-select:all;-webkit-user-select:all}
+@media print{.share,.share-note,.share-text,.footer-pdf{display:none}}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.8rem}
+
+/* Print, and therefore PDF. The palette is forced back to light: a
+   report printed on a dark ground wastes ink and is unreadable on
+   paper, and the viewer's theme must not follow the file to the
+   printer. */
+@page{margin:18mm 15mm}
+@media print{
+    :root{--ink:#16181d;--muted:#55595f;--paper:#fff;--line:#d9d6d0;
+          --bad:#8f241c;--warn:#8a5210;--ok:#1a5f46;--cool:#2a4c7d;--sand:#bb9a45}
+    body{max-width:none;margin:0;padding:0;font-size:10.5pt;background:#fff}
+    header{border-bottom-width:1.5pt}
+    .headline{font-size:1.25rem}
+    section,article,details,.probe{break-inside:avoid}
+    h2{break-after:avoid}
+    .timeline,.probes,.blind{break-inside:avoid}
+    .blind{background:none}
+    /* At 10.5pt the label column is too narrow and the names run
+       into the bars: give them room, not a smaller size. */
+    .row{grid-template-columns:11.5rem 1fr 3.4rem;gap:.5rem}
+    .lbl{font-size:.74rem}
+    .summary details{display:block}
+    .summary details>summary{list-style:none}
+    .files{display:none}
+    /* Paper has no disclosure triangle, so a closed <details>
+       prints as a dead question. Unfold them — the browser that
+       makes the PDF is also told to open them, because this
+       pseudo-element is recent and the export must not depend on
+       which Chrome the machine happens to have. The acceptance
+       block is dropped per finding: the legend carries one, and
+       the command line below it carries the fingerprint. */
+    details::details-content{content-visibility:visible;block-size:auto}
+    .fp,.fp-legend{break-inside:avoid}
+    .fp summary{list-style:none}
+    .fp pre{display:none}
+    pre{white-space:pre-wrap;word-break:break-word}
+    footer{break-before:avoid}
+}</style></head>
+<body>
+<header>
+  <div class="brand">SABLIER <span class="build">0.19.0</span></div>
+  <div class="meta">Facteur · 14/12/2026 13:12 UTC · 25 files read · analysed in 70 ms</div>
+</header>
+
+<div class="about"><strong>Post-quantum, in three sentences.</strong> The cryptography protecting the web today rests on problems that are easy one way and infeasible the other — multiplying two large primes is instant, recovering those factors would take thousands of years. A large enough quantum computer makes that return trip possible: RSA and elliptic curves, which is to say most of what encrypts and signs today, fall at once — key size makes no difference. <em>Post-quantum</em> cryptography is the family of algorithms designed to resist that machine, standardised in 2024 (ML-KEM for encryption, ML-DSA for signatures); symmetric encryption, AES and ChaCha20, is not under threat.</div>
+<div class="about"><strong>Sablier</strong> inventories a project's cryptography and crosses it with something no tool knows: <em>how long each kind of data has to stay confidential</em>. Data encrypted today with RSA or an elliptic curve, and required to stay secret past the expiry of those algorithms, is <em>already lost</em> — an adversary captures now what they will decrypt later, and migration only protects what comes after it.<br><br>So this report separates what is harvestable (encryption) from what is not (signatures), leaves symmetric cryptography alone, and keeps today's problems — MD5, SHA-1 — apart from the quantum deadline.</div>
+
+
+
+<p class="headline">No data whose confidentiality lifetime outlasts the expiry of the algorithms protecting it.</p>
+<p class="sub">0 findings kept across everything analysed. Expiry date used: <strong>2035</strong> — that is the regulatory deadline, not a prediction of when the maths breaks. Deadline last checked against its sources on 30/09/2026.</p>
+
+
+
+
+<section class="blind"><h2>What this report did not look at</h2><ul><li>the cryptography of your managed services — database, object storage, TLS terminated by an intermediary — appears in no file of this repository</li><li>what is actually negotiated at runtime, for any host not declared in the probe section</li><li>keys held in an HSM or by a provider</li><li>the real lifetime of the data: it comes from your declaration, not from the code — an undeclared domain is computed with a default lifetime of 0 years</li><li>The system&#039;s service horizon is not declared: the calculation assumes it stops writing data today. That is the optimistic reading — a service still in production in ten years will produce ten more years of data to protect. Add `service_until` to the declaration.</li><li>Expiry used: 2035, after NIST IR 8547. Another regime — institutional, defence — gives another date: see `regime` in the declaration.</li><li>Checksums (CRC32, Adler-32) are reported only beside a token, a link or a secret. A Luhn check digit or a modulo written by hand never is: nothing tells it apart from ordinary arithmetic, and code that accepts a number on the strength of its check digit does not appear here.</li><li>Binary files (images, fonts, archives) are read in full up to 8 MiB (8,388,608 bytes) — anything larger is not read at all — and only for three verifiable signs: a key block, bytes after the end of the image, an extension that lies about the content. A message hidden in the bits of an image is not detected here, and does not claim to be.</li><li>YAML configuration files are read as text, not interpreted: an algorithm set through a parameter, an imported file or an environment variable is not seen here.</li><li>In Go, crypto/tls and crypto/x509 choose most of a service&#039;s cryptography without a call to read: the suites and groups a handshake settles on, the algorithm a certificate is signed with. Only what the code pins by name is reported here; the probe says what a server actually negotiates.</li></ul>
+            <p>An inventory that does not say what it failed to look at is not an inventory.</p></section><section class="blind absences"><h2>What it looked for and did not find</h2><p class="legend">Every line here is a result rather than a silence: a detector opened these files and got nothing out of them. The count is there so you can judge how far the sentence reaches instead of taking it.</p><ul><li>25 file(s) read: no private key, no certificate, no keystore in the versioned tree.</li><li>2 binary file(s) examined: none carries a key block, bytes past the end of the image, or an extension that lies about its content.</li><li>1 script(s) and Dockerfile(s) read: no cryptographic command.</li></ul></section>
+
+<section class="plan">
+  <h2>What to do, in order</h2>
+  <p class="legend">An inventory that concludes nothing gets filed away. Here is the arbitration — and the order matters as much as the list.</p>
+  <ol><li><h3>Nothing urgent, and that is a result</h3><p>No long-lived data is exposed to harvesting, and nothing is broken today. Doing nothing is the right decision here: replacing cryptography that holds costs time, introduces risk and improves nothing.</p></li><li><h3>Put this report back on the calendar</h3><p>The window closes by itself: the expiry date does not move (2035), but every year that passes brings your data closer to that line. A domain that is clear today with a nine-year lifetime will not be next year. Re-running the analysis once a year is enough — and checking, while you are there, that the regulatory deadline has not moved.</p></li></ol>
+  <p class="share" id="partager"><a href="threema://compose?text=Sablier%200.19.0%20%E2%80%94%20cryptographic%20inventory%20of%20Facteur%20%2814%2F12%2F2026%2013%3A12%20UTC%29%0A%0ANo%20data%20whose%20confidentiality%20lifetime%20outlasts%20the%20expiry%20of%20the%20algorithms%20protecting%20it.%0A%0A0%20findings%20kept.%20Expiry%20date%20used%3A%202035.%0AFirst%20action%3A%20Nothing%20urgent%2C%20and%20that%20is%20a%20result.%0A%0ADigest%20of%20the%20findings%0Ab9334aea31c479ad972d37a536cd85d2abca38adcd3917b16461ff3db5588e39%0A%0AFingerprint%20of%20the%20keys%20that%20signed%20it%0A6C83%20D60D%207224%205A3D%205627%208268%20B7D4%201476%0A%0AThese%20two%20lines%20are%20what%20this%20message%20exists%20to%20establish%3A%20the%20report%20and%20its%20signature%20can%20arrive%20by%20any%20route%2C%20this%20channel%20is%20what%20proves%20who%20is%20speaking.%20To%20check%2C%20with%20the%20.sig%20file%20filed%20beside%20the%20report%3A%0Asablier%20verify%20report.html.sig%20--fingerprint%3D%22%3Cthe%20second%20line%3E%22%0A%0AThe%20sky%20of%20these%20keys%20is%20called%20Sujejis%20Naparis%3A%20the%20signed%20page%20draws%20it%20under%20its%20seal%2C%20and%20%22sablier%20verify%22%20names%20it.%20Another%20name%20means%20other%20keys%3B%20the%20same%20name%20is%20a%20hint%2C%20not%20a%20proof.%20The%20proof%20is%20the%20fingerprint%20above.%0A%0ADate%20attested%20on%2014%2F12%2F2026%2013%3A12%20UTC%20by%20Asseco%20Data%20Systems%20S.A.">Send the summary on Threema</a></p>
+  <p class="share-note">Opens Threema on a phone where the app is installed. On a desktop the scheme is usually not registered and the browser refuses the link: copy the text below instead. Nothing is sent to a third party.</p>
+  <details class="share-text"><summary>Show the text it would send</summary><pre>Sablier 0.19.0 — cryptographic inventory of Facteur (14/12/2026 13:12 UTC)
+
+No data whose confidentiality lifetime outlasts the expiry of the algorithms protecting it.
+
+0 findings kept. Expiry date used: 2035.
+First action: Nothing urgent, and that is a result.
+
+Digest of the findings
+b9334aea31c479ad972d37a536cd85d2abca38adcd3917b16461ff3db5588e39
+
+Fingerprint of the keys that signed it
+6C83 D60D 7224 5A3D 5627 8268 B7D4 1476
+
+These two lines are what this message exists to establish: the report and its signature can arrive by any route, this channel is what proves who is speaking. To check, with the .sig file filed beside the report:
+sablier verify report.html.sig --fingerprint=&quot;&lt;the second line&gt;&quot;
+
+The sky of these keys is called Sujejis Naparis: the signed page draws it under its seal, and &quot;sablier verify&quot; names it. Another name means other keys; the same name is a hint, not a proof. The proof is the fingerprint above.
+
+Date attested on 14/12/2026 13:12 UTC by Asseco Data Systems S.A.</pre></details>
+</section>
+
+
+<section class="seal"><h2>Digest and signature</h2><dl class="probe-facts"><div><dt>findings digest</dt><dd><code>b9334aea31c479ad972d37a536cd85d2abca38adcd3917b16461ff3db5588e39</code></dd></div><div><dt>signed on</dt><dd>Ed25519 + ML-DSA-65 · 14/12/2026 13:12</dd></div><div><dt>public key</dt><dd><code>hPUrKF6kCgay8r+C…</code></dd></div><div><dt>page signature</dt><dd><code>report.html.page.sig</code></dd></div><div><dt>date attested</dt><dd>14/12/2026 13:12 UTC · Asseco Data Systems S.A.</dd></div><div><dt>Bitcoin anchoring</dt><dd>pending · submitted to alice.btc.calendar.opentimestamps.org, bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com, btc.calendar.catallaxy.com on 14/12/2026 13:12 UTC, completes within a few hours</dd></div></dl><p class="legend">The digest covers the findings, not this file: two renderings of the same inventory, in two languages, give the same value.</p><p class="seal-caveat">This report carries two signatures: Ed25519, verifiable anywhere, and ML-DSA-65, which resists the known quantum algorithms. Neither replaces the other — it is the hybridation ANSSI asks for, applied to the document itself.</p><p class="legend">What the timestamp establishes: the digest above existed on that date, according to a third party with no stake in these conclusions. No signature on this report can prove that, because the date it carries comes from the clock of the machine that signed. Its limit: the token is signed with RSA-4096, which this report itself classes as quantum vulnerable — it is evidence for a dispute in the next few years, not for 2040.</p><p class="legend">The date is checked without this tool, with the token filed beside the report:</p><pre class="recipe"># 1. wherever your openssl keeps its certificate store
+O=$(openssl version -d | sed &#039;s/.*&quot;\(.*\)&quot;/\1/&#039;)
+for f in &quot;$O/cert.pem&quot; &quot;$O/certs/ca-certificates.crt&quot; /etc/ssl/ca-bundle.pem; do
+  [ -f &quot;$f&quot; ] &amp;&amp; CA=&quot;$f&quot; &amp;&amp; break
+done
+
+# 2. the chain the token already carries, extracted so it can be handed over
+openssl ts -reply -in report.html.tsr -token_out -out token.der
+openssl pkcs7 -inform DER -in token.der -print_certs -out chain.pem
+
+# 3. the verification
+openssl ts -verify -digest b9334aea31c479ad972d37a536cd85d2abca38adcd3917b16461ff3db5588e39 -in report.html.tsr -CAfile &quot;$CA&quot; -untrusted chain.pem</pre><p class="legend">Three steps rather than one line, and each repairs a false assumption. The certificate store is not at the same path from one system to the next — the command everybody publishes, `-CAfile /etc/ssl/certs/ca-certificates.crt`, fails on Fedora, Rocky and openSUSE, where that file does not exist. And the token carries its full chain, but LibreSSL — the openssl shipped with macOS — does not read it and answers `unable to get local issuer certificate`: handing it over with `-untrusted` changes nothing elsewhere and settles that case. Checked as printed on Debian, Ubuntu, Alpine, Fedora, Rocky, openSUSE, and on macOS with both openssl builds.</p><p class="legend">The same imprint was presented to other authorities, in other jurisdictions. Each signed its own token knowing nothing of the others, and each sets an independent bound: the date defensible without trusting any single operator is the latest in this list, so forging the earliest no longer detaches this document from a date.</p><ul class="legend"><li>14/12/2026 13:12 UTC, by GlobalSign nv-sa — token in report.html.2.tsr, verifiable with the same recipe.</li><li>14/12/2026 13:12 UTC, by DigiCert — token in report.html.3.tsr, verifiable with the same recipe.</li></ul><p class="legend">What the anchoring will establish: that the digest above existed no later than a block of the Bitcoin chain, with no authority to believe. Until the calendars&#039; transaction is in a block, the file only says which calendars to ask; sablier verify completes it then, and from that moment the proof needs nothing from them.</p><p class="legend">Checked without any authority, with the proof filed beside the report:</p><pre class="recipe">ots verify -d b9334aea31c479ad972d37a536cd85d2abca38adcd3917b16461ff3db5588e39 report.html.ots</pre><p class="legend">The official client (pip install opentimestamps-client) takes the block header from a Bitcoin node of your own. sablier verify takes it from two public explorers that must agree, and checks the header&#039;s proof of work itself rather than believing them; on a machine with no network, the header is passed by hand with --block-header.</p><p class="legend">What the signature guarantees: the list of what was found — each algorithm, the file it was found in, the verdict it was given. It does not depend on how this page is laid out or on the language it is written in: the same analysis checks out in French, English or Spanish. The page itself has its own signature, in the file report.html.page.sig filed beside it. That one is made from a fingerprint of the file — change one character and the fingerprint changes completely — so if a single character of this page is changed, a verdict, a date, a comma, checking it fails. What neither signature can stop: whoever holds the signing key can sign another page. Which key is the right one is the subject of the next paragraph. One command checks both: <code>sablier verify report.html.sig --declare=sablier.json</code></p><p class="legend">What the signatures establish: the list and the page were signed by the key the declaration designates. What ties that key to somebody is not this page — it is the history of the file that declares it, where any change of key is a dated commit anybody can read.</p><figure class="seal-sky"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Sujejis Naparis"><defs><radialGradient id="sky-night" gradientUnits="userSpaceOnUse" cx="500" cy="420" r="750"><stop offset="0" stop-color="#16204a"/><stop offset="1" stop-color="#05060f"/></radialGradient></defs><rect width="1000" height="1000" rx="4" fill="url(#sky-night)"/><g fill="#cfd8ff"><circle cx="138.7" cy="263.7" r="1.3" opacity="0.24"/><circle cx="134.8" cy="775.4" r="1.7" opacity="0.34"/><circle cx="357.4" cy="630.9" r="0.9" opacity="0.14"/><circle cx="439.5" cy="544.9" r="0.9" opacity="0.14"/><circle cx="822.3" cy="580.1" r="1.3" opacity="0.24"/><circle cx="17.6" cy="834.0" r="1.3" opacity="0.24"/><circle cx="783.2" cy="345.7" r="1.7" opacity="0.34"/><circle cx="189.5" cy="994.1" r="0.9" opacity="0.14"/><circle cx="169.9" cy="849.6" r="0.9" opacity="0.14"/><circle cx="650.4" cy="505.9" r="1.3" opacity="0.24"/><circle cx="603.5" cy="123.0" r="1.7" opacity="0.34"/><circle cx="373.0" cy="64.5" r="1.7" opacity="0.34"/><circle cx="95.7" cy="517.6" r="1.3" opacity="0.24"/><circle cx="646.5" cy="705.1" r="1.7" opacity="0.34"/><circle cx="517.6" cy="900.4" r="0.9" opacity="0.14"/><circle cx="162.1" cy="607.4" r="0.9" opacity="0.14"/><circle cx="21.5" cy="560.5" r="0.9" opacity="0.14"/><circle cx="111.3" cy="826.2" r="1.7" opacity="0.34"/><circle cx="474.6" cy="810.5" r="1.3" opacity="0.24"/><circle cx="568.4" cy="732.4" r="1.7" opacity="0.34"/><circle cx="232.4" cy="873.0" r="1.3" opacity="0.24"/><circle cx="662.1" cy="123.0" r="1.3" opacity="0.24"/><circle cx="380.9" cy="705.1" r="1.7" opacity="0.34"/><circle cx="587.9" cy="994.1" r="1.3" opacity="0.24"/><circle cx="408.2" cy="240.2" r="0.9" opacity="0.14"/><circle cx="623.0" cy="52.7" r="1.3" opacity="0.24"/><circle cx="490.2" cy="630.9" r="1.7" opacity="0.34"/><circle cx="794.9" cy="154.3" r="1.7" opacity="0.34"/><circle cx="279.3" cy="353.5" r="1.7" opacity="0.34"/><circle cx="818.4" cy="982.4" r="1.3" opacity="0.24"/><circle cx="384.8" cy="349.6" r="1.3" opacity="0.24"/><circle cx="970.7" cy="84.0" r="0.9" opacity="0.14"/><circle cx="548.8" cy="974.6" r="0.9" opacity="0.14"/><circle cx="584.0" cy="787.1" r="0.9" opacity="0.14"/><circle cx="572.3" cy="392.6" r="1.3" opacity="0.24"/><circle cx="888.7" cy="107.4" r="1.3" opacity="0.24"/><circle cx="896.5" cy="29.3" r="0.9" opacity="0.14"/><circle cx="615.2" cy="189.5" r="0.9" opacity="0.14"/><circle cx="334.0" cy="951.2" r="0.9" opacity="0.14"/><circle cx="556.6" cy="658.2" r="1.3" opacity="0.24"/><circle cx="705.1" cy="127.0" r="1.3" opacity="0.24"/><circle cx="80.1" cy="623.0" r="1.3" opacity="0.24"/><circle cx="986.3" cy="822.3" r="1.3" opacity="0.24"/><circle cx="580.1" cy="419.9" r="1.3" opacity="0.24"/><circle cx="654.3" cy="216.8" r="0.9" opacity="0.14"/><circle cx="279.3" cy="60.5" r="1.3" opacity="0.24"/><circle cx="818.4" cy="91.8" r="1.3" opacity="0.24"/><circle cx="498.0" cy="486.3" r="1.3" opacity="0.24"/><circle cx="337.9" cy="353.5" r="1.3" opacity="0.24"/><circle cx="712.9" cy="197.3" r="0.9" opacity="0.14"/><circle cx="334.0" cy="294.9" r="1.3" opacity="0.24"/><circle cx="845.7" cy="595.7" r="1.7" opacity="0.34"/></g><g fill="#e8ecff" stroke="#e8ecff" stroke-width="15.0" stroke-linecap="round"><line x1="152.7" y1="234.5" x2="481.7" y2="76.1"/><line x1="481.7" y1="76.1" x2="250.2" y2="137.0"/><line x1="481.7" y1="76.1" x2="810.8" y2="246.7"/><line x1="250.2" y1="137.0" x2="420.8" y2="612.3"/><line x1="420.8" y1="612.3" x2="774.2" y2="734.2"/><line x1="774.2" y1="734.2" x2="335.5" y2="758.6"/><line x1="250.2" y1="137.0" x2="469.5" y2="283.3"/><line x1="420.8" y1="612.3" x2="628.0" y2="770.8"/><line x1="469.5" y1="283.3" x2="250.2" y2="417.3"/><circle cx="152.7" cy="234.5" r="13.5" stroke="none"/><circle cx="481.7" cy="76.1" r="23.0" stroke="none"/><circle cx="250.2" cy="137.0" r="13.5" stroke="none"/><circle cx="810.8" cy="246.7" r="13.5" stroke="none"/><circle cx="420.8" cy="612.3" r="13.5" stroke="none"/><circle cx="774.2" cy="734.2" r="23.0" stroke="none"/><circle cx="335.5" cy="758.6" r="18.0" stroke="none"/><circle cx="469.5" cy="283.3" r="23.0" stroke="none"/><circle cx="628.0" cy="770.8" r="13.5" stroke="none"/><circle cx="250.2" cy="417.3" r="13.5" stroke="none"/></g><g fill="url(#sky-night)" stroke="url(#sky-night)" stroke-width="6.6" stroke-linecap="round"><line x1="152.7" y1="234.5" x2="481.7" y2="76.1"/><line x1="481.7" y1="76.1" x2="250.2" y2="137.0"/><line x1="481.7" y1="76.1" x2="810.8" y2="246.7"/><line x1="250.2" y1="137.0" x2="420.8" y2="612.3"/><line x1="420.8" y1="612.3" x2="774.2" y2="734.2"/><line x1="774.2" y1="734.2" x2="335.5" y2="758.6"/><line x1="250.2" y1="137.0" x2="469.5" y2="283.3"/><line x1="420.8" y1="612.3" x2="628.0" y2="770.8"/><line x1="469.5" y1="283.3" x2="250.2" y2="417.3"/><circle cx="152.7" cy="234.5" r="9.3" stroke="none"/><circle cx="481.7" cy="76.1" r="18.8" stroke="none"/><circle cx="250.2" cy="137.0" r="9.3" stroke="none"/><circle cx="810.8" cy="246.7" r="9.3" stroke="none"/><circle cx="420.8" cy="612.3" r="9.3" stroke="none"/><circle cx="774.2" cy="734.2" r="18.8" stroke="none"/><circle cx="335.5" cy="758.6" r="13.8" stroke="none"/><circle cx="469.5" cy="283.3" r="18.8" stroke="none"/><circle cx="628.0" cy="770.8" r="9.3" stroke="none"/><circle cx="250.2" cy="417.3" r="9.3" stroke="none"/></g><g fill="#e8ecff" stroke="#e8ecff" stroke-width="4.2" stroke-linecap="round"><circle cx="152.7" cy="234.5" r="3.3" stroke="none"/><circle cx="250.2" cy="137.0" r="9.3" stroke="none"/><path d="M801.5 246.7H820.1M810.8 237.4V256.0"/><path d="M411.5 612.3H430.1"/><circle cx="774.2" cy="734.2" r="18.8" stroke="none"/><circle cx="469.5" cy="283.3" r="6.8" stroke="none"/><path d="M618.7 770.8H637.3"/></g><text x="500" y="935" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" letter-spacing="10" fill="#e8ecff">SUJEJIS NAPARIS</text></svg><figcaption><span class="seal-sky-label">sky of the keys</span> <strong>Sujejis Naparis</strong><br>A drawing and an invented name, both derived from the keys. The same keys always draw the same sky, and other keys an unrelated one, so a report from the usual hand is recognised at a glance. It is another view of the key fingerprint (6C83 D60D 7224 5A3D 5627 8268 B7D4 1476) and proves nothing the fingerprint does not: a page draws its own sky. It is a way to notice a change; the fingerprint received by another channel remains the check.<br>The whole hash of the keys, to draw this sky with another tool (Stellar reads this line): <code>SHA256:bIPWDXIkWj1WJ4Jot9QUdvEdHghMjdAM2gILiwo+C0U</code></figcaption></figure></section>
+<footer>Sablier stores nothing and depends on nothing. For this report, nothing left this machine but: the findings digest — 32 bytes, in a request of about 70, never the code nor the findings themselves — to the timestamping authorities (Asseco Data Systems S.A, GlobalSign nv-sa, DigiCert); a hash of that digest, mixed with a random number (32 bytes), to the OpenTimestamps calendars (alice.btc.calendar.opentimestamps.org, bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com, btc.calendar.catallaxy.com). This file loads no external resource: it can be read offline and forwarded as is — <a href="#partager">by Threema</a><span class="footer-pdf">, or <a href="report.pdf">as a PDF</a></span>.</footer>
+</body></html>

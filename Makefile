@@ -21,3 +21,36 @@ build: ## Build bin/facteur for this machine's system
 
 site: ## Serve the website from site/ on http://127.0.0.1:8098
 	@cd site && python3 -m http.server 8098 --bind 127.0.0.1
+
+# --- the signed cryptographic inventory -------------------------------------
+# Sablier, from a release, in the image the other BlackMesa repositories pin,
+# with this repository's key mounted read-only. The key never enters the
+# repository: its public halves are in sablier.json, its private halves in
+# ~/.sablier.
+SABLIER_DIR ?= ../sablier
+SABLIER_KEY ?= $(HOME)/.sablier/facteur.key
+SABLIER_IMAGE ?= php:8.5-cli-alpine@sha256:d1fbbe78850d1eb9aa8f7da652ec5db61eb4c9377c8215cf5e23f3b528ed4f2b
+SABLIER = $(ENGINE) run --rm -i -e HOME=/tmp -v "$(CURDIR):/app" -v "$(abspath $(SABLIER_DIR)):/sablier:ro" \
+	-v "$(dir $(SABLIER_KEY)):/keys:ro" -w /app $(SABLIER_IMAGE) php /sablier/bin/sablier
+KEY_IN = /keys/$(notdir $(SABLIER_KEY))
+TSA ?= http://time.certum.pl,http://timestamp.globalsign.com/tsa/r6advanced1,http://timestamp.digicert.com
+ANCHOR ?= opentimestamps
+
+.PHONY: endorse audit anchor
+endorse: ## Sign sablier.json, the declaration, with the repository's key
+	@test -f "$(SABLIER_KEY)" || { echo "✗ signing key not found: $(SABLIER_KEY)"; exit 1; }
+	@$(SABLIER) endorse sablier.json --sign=$(KEY_IN) --lang=fr
+	@cp sablier.json sablier.json.sig site/.well-known/
+
+audit: ## Write the signed, timestamped cryptographic inventory into site/audit
+	@test -f "$(SABLIER_KEY)" || { echo "✗ signing key not found: $(SABLIER_KEY)"; exit 1; }
+	@for lang in fr en; do \
+		dir=site/audit; [ "$$lang" = fr ] || dir=site/audit/$$lang; \
+		mkdir -p "$$dir"; \
+		$(SABLIER) scan . --out="$$dir/report.html" --audit="$$dir/audit.html" --pdf="$$dir/report.pdf" \
+			--lang=$$lang --sign=$(KEY_IN) --timestamp=$(TSA) --anchor=$(ANCHOR) --quiet || exit 1; \
+	done
+	@$(SABLIER) verify site/audit/report.html.sig --declare=sablier.json --lang=fr
+
+anchor: ## Complete the Bitcoin anchoring of the inventory, hours after make audit
+	@for dir in site/audit site/audit/en; do $(SABLIER) anchor "$$dir/report.html.ots" --lang=fr; done

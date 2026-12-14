@@ -1,0 +1,431 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 6 /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4582 >>
+stream
+BT 0 g /F2 15.0 Tf 56.00 769.89 Td (Audit report — Facteur) Tj ET
+0.85 G 0.4 w 56.00 745.19 m 539.28 745.19 l S
+BT 0 g /F1 9.5 Tf 56.00 739.19 Td (Audit report) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 710.08 Td (Facteur) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 690.21 Td (Cryptographic exposure and confidentiality lifetimes · 14/12/2026 13:12 UTC) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 661.10 Td (Contents) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 641.23 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 641.23 Td (Subject and scope) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 625.12 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 625.12 Td (Method) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 609.01 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 609.01 Td (Limits of the analysis) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 592.90 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 592.90 Td (Normative references) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 576.79 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 576.79 Td (Findings of fact) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 560.68 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 560.68 Td (Declared confidentiality lifetimes) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 544.57 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 544.57 Td (Opinion) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 528.46 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 528.46 Td (Conclusion and recommendations) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 512.35 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 512.35 Td (Glossary) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 496.24 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 496.24 Td (Integrity of this document) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 469.13 Td (1. Subject and scope) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 449.26 Td (Commissioned by) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 449.26 Td ([to be completed]) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 434.15 Td (Auditor) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 434.15 Td ([to be completed]) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 419.04 Td (Organisation) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 419.04 Td ([to be completed]) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 403.93 Td (Reference) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 403.93 Td ([to be completed]) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 388.82 Td (Remit) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 388.82 Td ([to be completed]) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 373.71 Td (Scope analysed) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 373.71 Td (.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 358.60 Td (Date of analysis) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 358.60 Td (14/12/2026 13:12 UTC) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 343.49 Td (Volume examined) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 343.49 Td (25 files read) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 328.38 Td (Tool) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 328.38 Td (Sablier 0.19.0) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 313.27 Td (Command run) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 313.27 Td (/sablier/bin/sablier scan . --out=site/audit/en/report.html) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 300.16 Td (--audit=site/audit/en/audit.html --pdf=site/audit/en/report.pdf --lang=en) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 287.05 Td (--sign=/keys/facteur.key) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 273.94 Td (--timestamp=http://time.certum.pl,http://timestamp.globalsign.com/tsa/r6advanc) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 260.83 Td (ed1,http://timestamp.digicert.com --anchor=opentimestamps --quiet) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 241.72 Td (This document is produced by an analysis tool. It reports verifiable facts and the opinion that follows from them; it) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 228.61 Td (carries no legal characterisation, and the auditor who signs it remains its author.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 199.50 Td (2. Method) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 179.63 Td (Static reading of the repository: cryptographic calls whose algorithm is written out, key material and certificates) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 166.52 Td (present in the tree, server and framework configuration, deployment scripts, declared dependencies.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 148.41 Td (Network probe: an ordinary TLS handshake, the same one a browser performs, against the declared hosts. It) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 135.30 Td (establishes what is actually negotiated, which the repository can contradict in either direction.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 117.19 Td (The inventory is then crossed with how long each kind of data has to stay confidential. The reasoning is Mosca's) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 104.08 Td (inequality \(2015\), simplified:) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 85.97 Td (year of the analysis + declared confidentiality lifetime > expiry of the algorithm  =>  the data already emitted is) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 72.86 Td (exposed, and migrating does not repair it) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Audit report · Facteur · Sablier 0.19.0 · 1/6) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 6125 >>
+stream
+BT 0 g /F1 9.5 Tf 56.00 785.89 Td (The analysis is reproducible: the same command on the same state of the repository produces the same digest of) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 772.78 Td (findings. The tool does not predict the arrival of a quantum computer; it uses the regulatory deadline as its planning) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 759.67 Td (date.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 730.56 Td (3. Limits of the analysis) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 710.69 Td (These limits appear in the body of the report rather than in a footnote: an inventory that does not say what it failed) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 697.58 Td (to look at is not an inventory.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 679.47 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 679.47 Td (the cryptography of your managed services — database, object storage, TLS terminated by an intermediary —) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 666.36 Td (appears in no file of this repository) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 650.25 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 650.25 Td (what is actually negotiated at runtime, for any host not declared in the probe section) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 634.14 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 634.14 Td (keys held in an HSM or by a provider) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 618.03 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 618.03 Td (the real lifetime of the data: it comes from your declaration, not from the code — an undeclared domain is) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 604.92 Td (computed with a default lifetime of 0 years) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 588.81 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 588.81 Td (The system's service horizon is not declared: the calculation assumes it stops writing data today. That is the) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 575.70 Td (optimistic reading — a service still in production in ten years will produce ten more years of data to protect. Add) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 562.59 Td (`service_until` to the declaration.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 546.48 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 546.48 Td (Expiry used: 2035, after NIST IR 8547. Another regime — institutional, defence — gives another date: see) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 533.37 Td (`regime` in the declaration.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 517.26 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 517.26 Td (Checksums \(CRC32, Adler-32\) are reported only beside a token, a link or a secret. A Luhn check digit or a) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 504.15 Td (modulo written by hand never is: nothing tells it apart from ordinary arithmetic, and code that accepts a number) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 491.04 Td (on the strength of its check digit does not appear here.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 474.93 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 474.93 Td (Binary files \(images, fonts, archives\) are read in full up to 8 MiB \(8,388,608 bytes\) — anything larger is not read) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 461.82 Td (at all — and only for three verifiable signs: a key block, bytes after the end of the image, an extension that lies) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 448.71 Td (about the content. A message hidden in the bits of an image is not detected here, and does not claim to be.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 432.60 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 432.60 Td (YAML configuration files are read as text, not interpreted: an algorithm set through a parameter, an imported) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 419.49 Td (file or an environment variable is not seen here.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 403.38 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 403.38 Td (In Go, crypto/tls and crypto/x509 choose most of a service's cryptography without a call to read: the suites and) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 390.27 Td (groups a handshake settles on, the algorithm a certificate is signed with. Only what the code pins by name is) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 377.16 Td (reported here; the probe says what a server actually negotiates.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 361.05 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 361.05 Td (Findings of medium confidence are marked as such: there the algorithm comes from a variable or a) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 347.94 Td (configuration value, and could not be established by reading alone.) Tj ET
+BT 0 g /F2 10.0 Tf 56.00 320.83 Td (What it looked for and did not find) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 303.03 Td (Every line here is a result rather than a silence: a detector opened these files and got nothing out of them. The) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 289.92 Td (count is there so you can judge how far the sentence reaches instead of taking it.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 271.81 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 271.81 Td (25 file\(s\) read: no private key, no certificate, no keystore in the versioned tree.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 255.70 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 255.70 Td (2 binary file\(s\) examined: none carries a key block, bytes past the end of the image, or an extension that lies) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 242.59 Td (about its content.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 226.48 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 226.48 Td (1 script\(s\) and Dockerfile\(s\) read: no cryptographic command.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 199.37 Td (4. Normative references) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 179.50 Td (The expiry date used here is a regulatory deadline, not a prediction of cryptographic breakage.) Tj ET
+BT 0 g /F2 8.5 Tf 56.00 155.39 Td (FIPS 203 / 204 / 205 \(2024\)) Tj ET
+BT 0 g /F2 8.5 Tf 297.64 155.39 Td (ML-KEM, ML-DSA and SLH-DSA standardised \(August) Tj ET
+BT 0 g /F2 8.5 Tf 297.64 143.66 Td (2024\).) Tj ET
+0.85 G 0.4 w 56.00 128.93 m 539.28 128.93 l S
+BT 0 g /F1 8.5 Tf 56.00 122.93 Td (NIST IR 8547 ipd \(2024\)) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 122.93 Td (Initial public draft, November 2024. Table 2: RSA and ECDSA) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 111.20 Td (at 112 bits of security are deprecated after 2030; RSA,) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 99.47 Td (ECDSA and EdDSA are disallowed after 2035 at every level.) Tj ET
+0.85 G 0.4 w 56.00 84.74 m 539.28 84.74 l S
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Audit report · Facteur · Sablier 0.19.0 · 2/6) Tj ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 6217 >>
+stream
+BT 0 g /F1 8.5 Tf 56.00 785.89 Td (CNSA 2.0 \(NSA\)) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 785.89 Td (Deadlines by use: software and firmware signing and) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 774.16 Td (networking equipment in 2030, browsers, cloud services and) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 762.43 Td (operating systems in 2033.) Tj ET
+0.85 G 0.4 w 56.00 747.70 m 539.28 747.70 l S
+BT 0 g /F1 8.5 Tf 56.00 741.70 Td (Directive \(EU\) 2022/2555 \(NIS 2\)) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 741.70 Td (Directive of 14 December 2022, OJ L 333/80, to be) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 729.97 Td (transposed "by 17 October 2024" under its article 41. Its) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 718.24 Td (article 21\(2\)\(h\) lists among the risk-management measures) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 706.51 Td ("policies and procedures regarding the use of cryptography) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 694.78 Td (and, where appropriate, encryption". Its article 34 sets what) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 683.05 Td (each member state's law must at least allow for: for an) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 671.32 Td (essential entity, a maximum of at least EUR 10 000 000 or 2) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 659.59 Td (% of total worldwide annual turnover, whichever is higher; for) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 647.86 Td (an important entity, EUR 7 000 000 or 1,4 %. That is a floor on) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 636.13 Td (the ceiling and not a cap — national law may go further, and) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 624.40 Td (several add penalties of their own for specific failures. In the) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 612.67 Td (Union, that is the obligation this inventory answers to, and it) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 600.94 Td (holds in all twenty-seven member states whatever the state of) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 589.21 Td (each transposition. For an entity outside the Union this line is) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 577.48 Td (context and not a duty: the framework that applies is the one) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 565.75 Td (`regime` names in the declaration. This document is a) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 554.02 Td (cryptographic inventory, not a NIS 2 compliance report: it says) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 542.29 Td (nothing about registering with the authority or reporting) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 530.56 Td (incidents.) Tj ET
+0.85 G 0.4 w 56.00 515.83 m 539.28 515.83 l S
+BT 0 g /F1 8.5 Tf 56.00 509.83 Td (Commission Recommendation \(EU\) 2024/1101) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 509.83 Td (Recommendation of 11 April 2024: coordinated national) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 498.10 Td (roadmaps, published within two years, and hybrid schemes.) Tj ET
+0.85 G 0.4 w 56.00 483.37 m 539.28 483.37 l S
+BT 0 g /F1 8.5 Tf 56.00 477.37 Td (EU — NIS CG roadmap \(23/06/2025\)) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 477.37 Td (Coordinated Implementation Roadmap of the NIS Cooperation) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 465.64 Td (Group, 23 June 2025. Classifies use cases by the) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 453.91 Td (confidentiality owed: high risk if compromising confidentiality) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 442.18 Td (after ten years or more would still cause significant damage.) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 430.45 Td (Quantum-vulnerable public-key mechanisms shall not be used) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 418.72 Td (stand-alone after the end of 2030 for high risk, after the end of) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 406.99 Td (2035 for medium risk. The cryptographic inventory is one of) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 395.26 Td (the First Steps due by 31/12/2026, and CBOM is the format it) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 383.53 Td (recommends.) Tj ET
+0.85 G 0.4 w 56.00 368.80 m 539.28 368.80 l S
+BT 0 g /F1 8.5 Tf 56.00 362.80 Td (ANSSI — position paper on the post-quantum migration) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 362.80 Td (Hybridation held essential wherever post-quantum) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 351.07 Td (cryptography is deployed, and required for French security) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 339.34 Td (visas. After 2030, ANSSI considers it no longer reasonable to) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 327.61 Td (buy a product without post-quantum cryptography.) Tj ET
+0.85 G 0.4 w 56.00 312.88 m 539.28 312.88 l S
+BT 0 g /F1 8.5 Tf 56.00 306.88 Td (National frame — FR) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 306.88 Td (Authority: ANSSI — Agence nationale de la sécurité des) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 295.15 Td (systèmes d'information. Referential: ReCyF. A working) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 283.42 Td (document, available since 17 March 2026 and not mandatory) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 271.69 Td (by default: it corresponds to the cybersecurity referential) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 259.96 Td (referred to in article 14 of the Résilience bill, which has not) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 248.23 Td (been adopted. Registration: messervices.cyber.gouv.fr/nis2.) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 236.50 Td (Several member states also designate sectoral authorities:) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 224.77 Td (this is the door to start at, not necessarily the one that audits) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 213.04 Td (you. The state of the transposition, and the obligations that) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 201.31 Td (follow from it, are read at that authority and on the) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 189.58 Td (Commission's country page:) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 177.85 Td (digital-strategy.ec.europa.eu/en/policies/nis-transposition.) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 166.12 Td (That page is cited rather than copied — a transposition status) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 154.39 Td (frozen into a version of this tool is a regulatory fact that goes) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 142.66 Td (stale between releases and still reads as current. Authority) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 130.93 Td (taken on 2026-10-08 from the list ENISA publishes.) Tj ET
+0.85 G 0.4 w 56.00 116.20 m 539.28 116.20 l S
+BT 0 g /F1 9.5 Tf 56.00 104.20 Td (Expiry used for this report: 2035. Deadlines verified against their sources on 30/09/2026.) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Audit report · Facteur · Sablier 0.19.0 · 3/6) Tj ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 5386 >>
+stream
+BT 0 g /F2 11.5 Tf 56.00 785.89 Td (5. Findings of fact) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 766.02 Td (Each row is a direct observation, numbered so that it can be cited. It carries no judgement: the opinion is in section) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 752.91 Td (7.) Tj ET
+BT 0 g /F2 8.5 Tf 56.00 728.80 Td (No.) Tj ET
+BT 0 g /F2 8.5 Tf 152.66 728.80 Td (Element found) Tj ET
+BT 0 g /F2 8.5 Tf 249.31 728.80 Td (Location) Tj ET
+BT 0 g /F2 8.5 Tf 345.97 728.80 Td (What was observed) Tj ET
+BT 0 g /F2 8.5 Tf 442.62 728.80 Td (Confidence) Tj ET
+0.85 G 0.4 w 56.00 714.07 m 539.28 714.07 l S
+BT 0 g /F2 11.5 Tf 56.00 691.07 Td (6. Declared confidentiality lifetimes) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 671.20 Td (These lifetimes are an input supplied by the party commissioning the audit. The tool can neither verify them nor) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 658.09 Td (derive them from the code: the whole of section 7 depends on them, and a corrected lifetime changes the verdict.) Tj ET
+BT 0 g /F2 8.5 Tf 56.00 633.98 Td (Domain) Tj ET
+BT 0 g /F2 8.5 Tf 152.66 633.98 Td (Lifetime) Tj ET
+BT 0 g /F2 8.5 Tf 249.31 633.98 Td (Paths) Tj ET
+BT 0 g /F2 8.5 Tf 345.97 633.98 Td (Stated justification) Tj ET
+BT 0 g /F2 8.5 Tf 442.62 633.98 Td (Declared by) Tj ET
+0.85 G 0.4 w 56.00 619.25 m 539.28 619.25 l S
+BT 0 g /F1 8.5 Tf 56.00 613.25 Td (outil et site) Tj ET
+BT 0 g /F1 8.5 Tf 152.66 613.25 Td (0) Tj ET
+BT 0 g /F1 8.5 Tf 249.31 613.25 Td (*.go, cmd/*, testdata/*,) Tj ET
+BT 0 g /F1 8.5 Tf 249.31 601.52 Td (site/*) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 613.25 Td (Facteur ne chiffre et ne) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 601.52 Td (signe rien : il lit des) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 589.79 Td (rapports DMARC et) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 578.06 Td (TLS-RPT déposés sur) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 566.33 Td (la machine, les) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 554.60 Td (décompresse et les) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 542.87 Td (résume. Les rapports) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 531.14 Td (listent les adresses des) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 519.41 Td (serveurs qui écrivent au) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 507.68 Td (domaine ; ils restent sur) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 495.95 Td (la machine, rien n'est) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 484.22 Td (envoyé nulle part. Le) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 472.49 Td (site est statique, sans) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 460.76 Td (script ni formulaire.) Tj ET
+BT 0 g /F1 8.5 Tf 442.62 613.25 Td (Jérôme Nadaud ·) Tj ET
+BT 0 g /F1 8.5 Tf 442.62 601.52 Td (2026-12-14) Tj ET
+0.85 G 0.4 w 56.00 446.03 m 539.28 446.03 l S
+BT 0 g /F1 8.5 Tf 56.00 440.03 Td (chaîne de construction) Tj ET
+BT 0 g /F1 8.5 Tf 152.66 440.03 Td (0) Tj ET
+BT 0 g /F1 8.5 Tf 249.31 440.03 Td (.github/*, Makefile,) Tj ET
+BT 0 g /F1 8.5 Tf 249.31 428.30 Td (go.mod) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 440.03 Td (La CI vérifie le) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 428.30 Td (formatage, vet et les) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 416.57 Td (tests dans une image) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 404.84 Td (Go épinglée par) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 393.11 Td (empreinte. Aucun de) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 381.38 Td (ces fichiers ne contient) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 369.65 Td (de secret.) Tj ET
+BT 0 g /F1 8.5 Tf 442.62 440.03 Td (Jérôme Nadaud ·) Tj ET
+BT 0 g /F1 8.5 Tf 442.62 428.30 Td (2026-12-14) Tj ET
+0.85 G 0.4 w 56.00 354.92 m 539.28 354.92 l S
+BT 0 g /F1 9.5 Tf 56.00 342.92 Td (Lifetime applied to undeclared domains: 0 years.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 324.81 Td (Declaration endorsed on 14/12/2026 13:12, key fingerprint 6C83 D60D 7224 5A3D 5627 8268 B7D4 1476. The) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 311.70 Td (signature covers the lifetimes, paths, regime and authors above; it survives a reformatting of the file and not a) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 298.59 Td (correction of its content.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 269.48 Td (7. Opinion) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 249.61 Td (The opinion follows from the findings in section 5 and the lifetimes in section 6. It separates what can be harvested) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 236.50 Td (— encryption, which an adversary can capture today and decrypt later — from what cannot be, namely signatures.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 207.39 Td (8. Conclusion and recommendations) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 187.52 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 187.52 Td (Nothing urgent, and that is a resultNo long-lived data is exposed to harvesting, and nothing is broken today.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 174.41 Td (Doing nothing is the right decision here: replacing cryptography that holds costs time, introduces risk and) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 161.30 Td (improves nothing.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 145.19 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 145.19 Td (Put this report back on the calendarThe window closes by itself: the expiry date does not move \(2035\), but) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 132.08 Td (every year that passes brings your data closer to that line. A domain that is clear today with a nine-year lifetime) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 118.97 Td (will not be next year. Re-running the analysis once a year is enough — and checking, while you are there, that) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 105.86 Td (the regulatory deadline has not moved.) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Audit report · Facteur · Sablier 0.19.0 · 4/6) Tj ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 6012 >>
+stream
+BT 0 g /F2 11.5 Tf 56.00 785.89 Td (9. Glossary) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 766.02 Td (The seven terms needed to read this report.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 747.91 Td (Harvest now, decrypt later) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 747.91 Td (Capturing encrypted data today in order to decrypt it when a machine able to) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 734.80 Td (do so exists. For that data, the date of compromise is the day it was encrypted,) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 721.69 Td (not the day of the attack.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 706.58 Td (Confidentiality) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 706.58 Td (What encryption protects: the data stays unreadable. It is the only property) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 693.47 Td (exposed to harvesting.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 678.36 Td (Authenticity) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 678.36 Td (What a signature protects: the origin is established. A signature cannot be) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 665.25 Td (captured now and forged later; the urgency concerns only long-lived trust) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 652.14 Td (anchors.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 637.03 Td (Confidentiality lifetime) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 637.03 Td (The number of years a kind of data has to stay secret. It is declared by the) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 623.92 Td (commissioning party; no tool can derive it from the code.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 608.81 Td (Expiry) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 608.81 Td (The year from which an algorithm must no longer protect confidential data.) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 595.70 Td (Taken here from the texts cited in section 4.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 580.59 Td (Symmetric / asymmetric) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 580.59 Td (Symmetric cryptography \(AES, ChaCha20\) is not the subject: a quantum) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 567.48 Td (computer narrows its margin without breaking it. The problem is asymmetric) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 554.37 Td (cryptography: RSA, elliptic curves, key exchange.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 539.26 Td (Hybridisation) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 539.26 Td (Combining a classical algorithm with a post-quantum one, so that the) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 526.15 Td (protection holds if either falls. It is the position of the authorities during the) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 513.04 Td (transition.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 482.93 Td (10. Integrity of this document) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 463.06 Td (The digest covers the findings, not this file: two renderings of the same inventory, in two languages, give the same) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 449.95 Td (value.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 431.84 Td (findings digest) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 431.84 Td (b9334aea31c479ad972d37a536cd85d2abca38adcd3917b16461ff3db5588e39) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 412.73 Td (signed on) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 412.73 Td (Ed25519 · 14/12/2026 13:12) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 397.62 Td (public key) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 397.62 Td (hPUrKF6kCgay8r+CDBuxk3lT2S3ukmNSYtFr7/S2WL8=) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 378.51 Td (date attested) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 378.51 Td (14/12/2026 13:12 UTC · Asseco Data Systems S.A.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 359.40 Td (What the timestamp establishes: the digest above existed on that date, according to a third party with no stake in) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 346.29 Td (these conclusions. No signature on this report can prove that, because the date it carries comes from the clock of) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 333.18 Td (the machine that signed. Its limit: the token is signed with RSA-4096, which this report itself classes as quantum) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 320.07 Td (vulnerable — it is evidence for a dispute in the next few years, not for 2040.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 301.96 Td (Bitcoin anchoring) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 301.96 Td (pending · submitted to alice.btc.calendar.opentimestamps.org,) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 288.85 Td (bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com,) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 275.74 Td (btc.calendar.catallaxy.com on 14/12/2026 13:12 UTC, completes within a few) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 262.63 Td (hours) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 243.52 Td (What the anchoring will establish: that the digest above existed no later than a block of the Bitcoin chain, with no) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 230.41 Td (authority to believe. Until the calendars' transaction is in a block, the file only says which calendars to ask; sablier) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 217.30 Td (verify completes it then, and from that moment the proof needs nothing from them.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 199.19 Td (Checked without any authority, with the proof filed beside the report: ots verify -d) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 186.08 Td (b9334aea31c479ad972d37a536cd85d2abca38adcd3917b16461ff3db5588e39 report.html.ots) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 167.97 Td (The official client \(pip install opentimestamps-client\) takes the block header from a Bitcoin node of your own.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 154.86 Td (sablier verify takes it from two public explorers that must agree, and checks the header's proof of work itself rather) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 141.75 Td (than believing them; on a machine with no network, the header is passed by hand with --block-header.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 123.64 Td (This report carries two signatures: Ed25519, verifiable anywhere, and ML-DSA-65, which resists the known) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 110.53 Td (quantum algorithms. Neither replaces the other — it is the hybridation ANSSI asks for, applied to the document) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 97.42 Td (itself.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 79.31 Td (Verification by a third party: sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Audit report · Facteur · Sablier 0.19.0 · 5/6) Tj ET
+
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 934 >>
+stream
+BT 0 g /F1 9.5 Tf 56.00 785.89 Td (This document has its own signature, in the file audit.html.page.sig filed beside it. It is made from a fingerprint of) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 772.78 Td (the file — change one character and the fingerprint changes completely — so if a single character of this document) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 759.67 Td (is changed, checking it fails. The PDF, when one was made, has its own beside it in the same way. To check it:) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 746.56 Td (sablier verify audit.html.page.sig --declare=sablier.json) Tj ET
+BT 0 g /F2 10.0 Tf 56.00 717.45 Td (Auditor's statement) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 699.65 Td (No auditor's statement was supplied. One must be written, dated and signed before this document is put before a) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 686.54 Td (third party.) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Audit report · Facteur · Sablier 0.19.0 · 6/6) Tj ET
+
+endstream
+endobj
+15 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+16 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+17 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+18 0 obj
+<< /Title (Audit report — Facteur) /Producer (Sablier 0.19.0) /CreationDate (D:20261214131229) >>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000147 00000 n 
+0000000302 00000 n 
+0000004935 00000 n 
+0000005090 00000 n 
+0000011266 00000 n 
+0000011421 00000 n 
+0000017689 00000 n 
+0000017845 00000 n 
+0000023283 00000 n 
+0000023440 00000 n 
+0000029504 00000 n 
+0000029661 00000 n 
+0000030646 00000 n 
+0000030744 00000 n 
+0000030847 00000 n 
+0000030943 00000 n 
+trailer
+<< /Size 19 /Root 1 0 R /Info 18 0 R >>
+startxref
+31057
+%%EOF

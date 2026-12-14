@@ -1,0 +1,192 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [3 0 R 5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 6322 >>
+stream
+BT 0 g /F2 15.0 Tf 56.00 769.89 Td (Sablier — Facteur) Tj ET
+0.85 G 0.4 w 56.00 745.19 m 539.28 745.19 l S
+BT 0 g /F1 9.5 Tf 56.00 739.19 Td (Aucune donnée dont la durée de confidentialité dépasse la péremption des algorithmes qui la protègent.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 721.08 Td (0 constats retenus sur l'ensemble analysé. Date de péremption retenue : 2035 — c'est l'échéance réglementaire,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 707.97 Td (pas une prédiction de rupture cryptographique. Échéance vérifiée auprès de ses sources le 30/09/2026.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 678.86 Td (Ce que ce rapport n'a pas regardé) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 658.99 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 658.99 Td (la cryptographie de vos services gérés — base de données, stockage objet, terminaison TLS chez un) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 645.88 Td (intermédiaire — n'apparaît dans aucun fichier de ce dépôt) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 629.77 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 629.77 Td (ce qui est réellement négocié à l'exécution, pour tout hôte non déclaré dans la section « sonde ») Tj ET
+BT 0 g /F1 9.5 Tf 56.00 613.66 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 613.66 Td (les clés détenues dans un HSM ou chez un fournisseur) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 597.55 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 597.55 Td (la durée de vie réelle des données : elle vient de votre déclaration, pas du code — un domaine non déclaré est) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 584.44 Td (calculé avec une durée par défaut de 0 ans) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 568.33 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 568.33 Td (L'horizon d'exploitation du système n'est pas déclaré : le calcul suppose qu'il cesse d'écrire des données) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 555.22 Td (aujourd'hui. C'est l'hypothèse optimiste — un service encore en production dans dix ans produira dix ans de) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 542.11 Td (données de plus à protéger. Ajoutez `service_until` à la déclaration.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 526.00 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 526.00 Td (Échéance retenue : 2035, d'après NIST IR 8547. Un autre cadre — institutionnel, défense — donne une autre) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 512.89 Td (date : voir `regime` dans la déclaration.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 496.78 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 496.78 Td (Les sommes de contrôle \(CRC32, Adler-32\) ne sont signalées qu'à côté d'un jeton, d'un lien ou d'un secret.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 483.67 Td (Une clé de Luhn ou un modulo écrits à la main ne le sont jamais : rien ne les distingue d'un calcul ordinaire, et) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 470.56 Td (un code qui accepte un numéro sur la foi de son chiffre de contrôle n'apparaît pas ici.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 454.45 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 454.45 Td (Les fichiers binaires \(images, polices, archives\) sont lus en entier jusqu'à 8 Mio \(8 388 608 octets\) — au-delà, ils) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 441.34 Td (ne sont pas lus du tout —, et seulement pour trois signes vérifiables : un bloc de clé, des octets après la fin de) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 428.23 Td (l'image, une extension qui ment sur le contenu. Un message dissimulé dans les bits d'une image n'est pas) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 415.12 Td (détecté ici, et ne prétend pas l'être.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 399.01 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 399.01 Td (Les fichiers YAML de configuration sont lus comme du texte, pas interprétés : un algorithme défini par un) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 385.90 Td (paramètre, par un fichier importé ou par une variable d'environnement n'est pas vu ici.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 369.79 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 369.79 Td (En Go, crypto/tls et crypto/x509 choisissent l'essentiel de la cryptographie d'un service sans appel à lire : les) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 356.68 Td (suites et les groupes sur lesquels une poignée de main s'accorde, l'algorithme qui signe un certificat. Seul ce) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 343.57 Td (que le code fixe par son nom est relevé ici ; la sonde dit ce qu'un serveur négocie réellement.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 327.46 Td (Un inventaire qui ne dit pas ce qu'il n'a pas vu n'est pas un inventaire.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 298.35 Td (Ce qu'il a cherché et n'a pas trouvé) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 278.48 Td (Chaque ligne est un résultat, pas un silence : un détecteur a ouvert ces fichiers et n'en a rien tiré. Le nombre est là) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 265.37 Td (pour que vous puissiez juger la portée de la phrase plutôt que la croire.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 247.26 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 247.26 Td (25 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 231.15 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 231.15 Td (2 fichier\(s\) binaire\(s\) examiné\(s\) : aucun ne porte de bloc de clé, d'octets après la fin de l'image, ni d'extension) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 218.04 Td (qui mente sur son contenu.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 201.93 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 201.93 Td (1 script\(s\) et Dockerfile lu\(s\) : aucune commande cryptographique.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 174.82 Td (Ce qu'il faut faire, dans l'ordre) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 154.95 Td (Un inventaire qui ne conclut rien se range dans un dossier. Voici l'arbitrage — et l'ordre compte autant que la liste.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 136.84 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 136.84 Td (Rien d'urgent, et c'est un résultatAucune donnée à longue durée n'est exposée à la récolte, et rien n'est cassé) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 123.73 Td (aujourd'hui. Ne rien faire est ici la bonne décision : remplacer de la cryptographie qui tient coûte du temps,) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 110.62 Td (introduit du risque et n'améliore rien.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 94.51 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 94.51 Td (Remettre ce rapport au calendrierLa fenêtre se referme d'elle-même : la date de péremption ne bouge pas) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 81.40 Td (\(2035\), mais chaque année qui passe rapproche vos données de cette ligne. Un domaine conforme aujourd'hui) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Facteur · 1/3) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 6600 >>
+stream
+BT 0 g /F1 9.5 Tf 70.00 785.89 Td (avec une durée de neuf ans ne le sera plus l'an prochain. Rejouer l'analyse une fois par an suffit — et vérifier à) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 772.78 Td (cette occasion que l'échéance réglementaire n'a pas bougé.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 756.67 Td (Envoyer le résumé sur Threema) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 738.56 Td (Ouvre Threema sur un téléphone où l'application est installée. Sur un ordinateur, le schéma n'est en général pas) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 725.45 Td (enregistré et le navigateur refuse le lien : copiez le texte ci-dessous. Rien n'est transmis à un serveur tiers.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 696.34 Td (Empreinte et signature) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 676.47 Td (empreinte des constats) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 676.47 Td (b9334aea31c479ad972d37a536cd85d2abca38adcd3917b16461ff3db5588e39) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 661.36 Td (signé le) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 661.36 Td (Ed25519 + ML-DSA-65 · 14/12/2026 13:12) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 646.25 Td (clé publique) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 646.25 Td (hPUrKF6kCgay8r+C…) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 631.14 Td (signature de la page) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 631.14 Td (report.html.page.sig) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 616.03 Td (date attestée) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 616.03 Td (14/12/2026 13:12 UTC · Asseco Data Systems S.A.) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 600.92 Td (ancrage Bitcoin) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 600.92 Td (en attente · soumis à alice.btc.calendar.opentimestamps.org,) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 587.81 Td (bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com,) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 574.70 Td (btc.calendar.catallaxy.com le 14/12/2026 13:12 UTC, complet d'ici quelques) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 561.59 Td (heures) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 542.48 Td (L'empreinte porte sur les constats, pas sur ce fichier : deux rendus du même inventaire, dans deux langues,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 529.37 Td (donnent la même valeur.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 511.26 Td (Ce rapport porte deux signatures : Ed25519, vérifiable partout, et ML-DSA-65, qui résiste aux algorithmes) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 498.15 Td (quantiques connus. Aucune ne remplace l'autre — c'est l'hybridation que l'ANSSI demande, appliquée ici au) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 485.04 Td (document lui-même.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 466.93 Td (Ce que l'horodatage établit : l'empreinte ci-dessus existait à cette date, selon un tiers qui n'a aucun intérêt dans) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 453.82 Td (ces conclusions. Aucune signature de ce rapport ne peut le prouver, puisque la date qu'elle porte sort de l'horloge) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 440.71 Td (de la machine qui a signé. Sa limite : le jeton est signé en RSA-4096, que ce rapport classe lui-même comme) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 427.60 Td (vulnérable au quantique — c'est une preuve pour un litige dans les prochaines années, pas pour 2040.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 409.49 Td (La date se vérifie sans cet outil, avec le jeton déposé à côté du rapport :) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 391.38 Td (Trois étapes plutôt qu'une ligne, et chacune répare une hypothèse fausse. Le chemin du magasin de certificats) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 378.27 Td (n'est pas le même d'un système à l'autre — la commande qu'on lit partout, `-CAfile /etc/ssl/certs/ca-certificates.crt`,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 365.16 Td (échoue sur Fedora, Rocky et openSUSE, où ce fichier n'existe pas. Et le jeton porte sa chaîne complète, mais) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 352.05 Td (LibreSSL — l'openssl livré avec macOS — ne la lit pas et répond `unable to get local issuer certificate` : la lui donner) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 338.94 Td (avec `-untrusted` ne change rien ailleurs et règle ce cas. Vérifié tel quel sur Debian, Ubuntu, Alpine, Fedora,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 325.83 Td (Rocky, openSUSE, et sur macOS avec les deux openssl.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 307.72 Td (La même empreinte a été présentée à d'autres autorités, dans d'autres juridictions. Chacune a signé son propre) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 294.61 Td (jeton sans rien savoir des autres, et chacune pose une borne indépendante : la date qu'on peut défendre sans) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 281.50 Td (accorder sa confiance à un seul opérateur est la plus tardive de cette liste, et falsifier la plus ancienne ne suffit) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 268.39 Td (donc plus à détacher ce document de sa date.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 250.28 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 250.28 Td (14/12/2026 13:12 UTC, par GlobalSign nv-sa — jeton dans report.html.2.tsr, vérifiable avec la même recette.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 234.17 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 234.17 Td (14/12/2026 13:12 UTC, par DigiCert — jeton dans report.html.3.tsr, vérifiable avec la même recette.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 218.06 Td (Ce que l'ancrage établira : que l'empreinte ci-dessus existait au plus tard à un bloc de la chaîne Bitcoin, sans) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 204.95 Td (autorité à croire. Tant que la transaction des calendriers n'est pas dans un bloc, le fichier dit seulement quels) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 191.84 Td (calendriers interroger ; sablier verify le complète alors, et à partir de là la preuve n'a plus besoin d'eux.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 173.73 Td (Se vérifie sans aucune autorité, avec la preuve déposée à côté du rapport :) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 155.62 Td (Le client officiel \(pip install opentimestamps-client\) prend l'en-tête du bloc auprès d'un nœud Bitcoin à vous. sablier) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 142.51 Td (verify le prend auprès de deux explorateurs publics qui doivent concorder, et vérifie lui-même la preuve de travail) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 129.40 Td (de l'en-tête plutôt que de les croire ; sur une machine sans réseau, l'en-tête se passe à la main avec) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 116.29 Td (--block-header.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 98.18 Td (Ce que la signature garantit : la liste de ce qui a été trouvé — chaque algorithme, le fichier où il a été trouvé, le) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 85.07 Td (verdict qui lui a été donné. Elle ne dépend ni de la mise en page ni de la langue : la même analyse se vérifie en) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 71.96 Td (français, en anglais ou en espagnol. La page elle-même a sa propre signature, dans le fichier report.html.page.sig) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Facteur · 2/3) Tj ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1225 >>
+stream
+BT 0 g /F1 9.5 Tf 56.00 785.89 Td (déposé à côté d'elle. Celle-là est calculée sur une empreinte du fichier — changez un seul caractère et l'empreinte) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 772.78 Td (change complètement —, si bien que si un seul caractère de cette page est modifié, un verdict, une date, une) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 759.67 Td (virgule, la vérification échoue. Ce qu'aucune des deux ne peut empêcher : celui qui détient la clé de signature peut) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 746.56 Td (signer une autre page. Savoir quelle clé est la bonne, c'est l'objet du paragraphe suivant. Une seule commande) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 733.45 Td (vérifie les deux : sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 715.34 Td (Ce que les signatures établissent : la liste et la page ont été signées par la clé que la déclaration désigne. Ce qui) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 702.23 Td (rattache cette clé à quelqu'un n'est pas cette page — c'est l'historique du fichier qui la déclare, où tout changement) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 689.12 Td (de clé est un commit daté que n'importe qui peut relire.) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Facteur · 3/3) Tj ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+12 0 obj
+<< /Title (Sablier — Facteur) /Producer (Sablier 0.19.0) /CreationDate (D:20261214131219) >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000281 00000 n 
+0000006654 00000 n 
+0000006808 00000 n 
+0000013459 00000 n 
+0000013613 00000 n 
+0000014889 00000 n 
+0000014986 00000 n 
+0000015089 00000 n 
+0000015185 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info 12 0 R >>
+startxref
+15294
+%%EOF
