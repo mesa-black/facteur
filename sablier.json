@@ -3,8 +3,10 @@
     "_regime": "A command line that reads DMARC and SMTP TLS reports from files, and the static website that presents it. No framework of its own applies to its cryptography: the general regime.",
     "regime": "general",
     "jurisdiction": "FR",
-    "_probe": "No probe yet: the website is not served anywhere. When it is, its host goes here.",
-    "probe": [],
+    "_probe": "What the site negotiates is decided by the server (Traefik, cert-manager), not by these files.",
+    "probe": [
+        "facteur.mesa.black"
+    ],
     "_lifetimes": "Declared by the owner on 14 December 2026. Facteur protects nothing that has to stay secret: it reads reports on the machine it runs on and sends nothing anywhere.",
     "default_lifetime_years": 0,
     "_exclude": "The inventory itself, which names algorithms on every page, and the font files.",
