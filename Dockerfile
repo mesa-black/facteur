@@ -20,6 +20,26 @@ RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7 \
       --replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.5 \
       --output /caddy
 
+# ------------------------------------------------------------------ dist
+# The command line, for people who do not want Go: one static binary per
+# platform and their checksums, taken out of the build with
+#   docker build --target dist --build-arg VERSION=v1.2.3 --output dist .
+# Not part of the image: the website stage, last, is the default.
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS dist-build
+WORKDIR /src
+COPY go.mod *.go ./
+COPY cmd/ cmd/
+ARG VERSION=dev
+RUN set -e; for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do \
+      os=${target%/*}; arch=${target#*/}; ext=; [ "$os" = windows ] && ext=.exe; \
+      CGO_ENABLED=0 GOOS=$os GOARCH=$arch \
+        go build -trimpath -ldflags="-s -w -X main.Version=$VERSION" \
+        -o /dist/facteur-$os-$arch$ext ./cmd/facteur; \
+    done; cd /dist && sha256sum facteur-* > SHA256SUMS
+
+FROM scratch AS dist
+COPY --from=dist-build /dist /
+
 # ------------------------------------------------------------------ serve
 FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 RUN apk upgrade --no-cache

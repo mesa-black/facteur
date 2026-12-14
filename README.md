@@ -55,11 +55,25 @@ It takes the attachments as they arrive, `.xml`, `.json`, their `.gz` and
 
 ## Install
 
+One static binary per platform is attached to each
+[release](https://github.com/mesa-black/facteur/releases): macOS and Linux
+(amd64, arm64), Windows (amd64). Check it before running it:
+
 ```
-go install github.com/mesa-black/facteur/cmd/facteur@latest
+$ curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/facteur-darwin-arm64
+$ curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+$ shasum -a 256 -c SHA256SUMS --ignore-missing
+$ gh attestation verify facteur-darwin-arm64 --repo mesa-black/facteur
+$ chmod +x facteur-darwin-arm64 && mv facteur-darwin-arm64 /usr/local/bin/facteur
 ```
 
-Or, with only a container engine: `make build` writes `bin/facteur`.
+The checksum says the file is the one published; the attestation says it was
+built by this repository's workflow, from the release's tag. `SHA256SUMS.ots`
+anchors the checksums in Bitcoin (OpenTimestamps): they existed no later than
+the block it names.
+
+With Go: `go install github.com/mesa-black/facteur/cmd/facteur@latest`. With
+only a container engine: `make build` writes `bin/facteur`.
 
 ## Use
 

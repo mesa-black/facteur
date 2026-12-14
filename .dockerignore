@@ -1,3 +1,6 @@
 *
 !site/
 !container/
+!go.mod
+!*.go
+!cmd/

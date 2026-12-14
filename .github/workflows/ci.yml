@@ -4,6 +4,8 @@ name: CI
 
 on:
   push:
+    branches: ['**']
+    tags: ['v*']
   pull_request:
 
 permissions:
@@ -216,3 +218,58 @@ jobs:
             sleep $((attempt * 3))
           done
           exit 1
+
+  # ----------------------------------------------------------------- release
+  # A version tag publishes the command line: one static binary per platform,
+  # their checksums, a provenance attestation for each and an OpenTimestamps
+  # proof of the checksums, attached to a GitHub release whose text is the
+  # tag's own message. The website does not wait for a tag; it follows main.
+  release:
+    name: Release
+    needs: [test, cryptography]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      -
+        # The tag's own object: its message is the release's text.
+        name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-tags: true
+          ref: ${{ github.ref }}
+      -
+        name: Set up Buildx
+        uses: docker/setup-buildx-action@v4
+      -
+        name: Build the binaries
+        run: docker build --target dist --build-arg "VERSION=$GITHUB_REF_NAME" --output dist .
+      -
+        # Each binary: built by this workflow, from this tag. Checked with
+        # gh attestation verify facteur-darwin-arm64 --repo mesa-black/facteur
+        name: Attest the binaries' provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/facteur-*
+      -
+        # The checksums existed on the day of the release: their digest goes
+        # to the OpenTimestamps calendars, which anchor it in Bitcoin within a
+        # few hours. Only a digest leaves. A calendar that does not answer
+        # must not stop a release: the proof is then missing, and the log
+        # says so.
+        name: Timestamp the checksums
+        run: |
+          pipx install opentimestamps-client==0.8.0
+          ( cd dist && ots stamp SHA256SUMS ) ||
+            echo "::warning::The release is not timestamped: the calendars did not answer."
+      -
+        name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ( cd dist && sha256sum -c SHA256SUMS )
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --notes-from-tag --title "$GITHUB_REF_NAME"

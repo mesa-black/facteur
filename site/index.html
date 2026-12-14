@@ -145,17 +145,22 @@
   <section class="install" id="installer">
     <h2 class="section-title">Installer</h2>
     <div class="slip">
-<pre><span class="prompt">$</span> go install github.com/mesa-black/facteur/cmd/facteur@latest
+<pre><span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/facteur-darwin-arm64
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+<span class="prompt">$</span> shasum -a 256 -c SHA256SUMS --ignore-missing
+<span class="prompt">$</span> gh attestation verify facteur-darwin-arm64 --repo mesa-black/facteur
+<span class="prompt">$</span> chmod +x facteur-darwin-arm64 &amp;&amp; mv facteur-darwin-arm64 /usr/local/bin/facteur
 <span class="prompt">$</span> facteur ~/Téléchargements/*.xml.gz ~/Téléchargements/*.json.gz</pre>
     </div>
-    <p class="note">Un seul binaire, sans dépendance. Il lit <code>.xml</code>, <code>.json</code>, leurs <code>.gz</code> et les <code>.zip</code>, tels qu'ils arrivent en pièce jointe. Un rapport envoyé deux fois n'est compté qu'une fois ; un fichier qui prétend se décompresser en gigaoctets est refusé.</p>
+    <p class="note">Un binaire par système, sans dépendance, à prendre sur la <a href="https://github.com/mesa-black/facteur/releases">page des versions</a> : macOS et Linux (Intel et ARM), Windows. L'empreinte dit que le fichier est celui publié ; l'attestation, qu'il a été construit par notre chaîne, à partir du tag de la version. Avec Go : <code>go install github.com/mesa-black/facteur/cmd/facteur@latest</code>.</p>
+    <p class="note">Il lit <code>.xml</code>, <code>.json</code>, leurs <code>.gz</code> et les <code>.zip</code>, tels qu'ils arrivent en pièce jointe. Un rapport envoyé deux fois n'est compté qu'une fois ; un fichier qui prétend se décompresser en gigaoctets est refusé.</p>
   </section>
 </main>
 
 <footer class="foot">
   <div class="airmail thin" aria-hidden="true"></div>
-  <p>Facteur est un outil <a href="https://mesa.black/services/">BlackMesa</a>, comme <a href="https://github.com/mesa-black/sablier">Sablier</a> et <a href="https://stellar.mesa.black/">Stellar</a>. Code source sous licence MIT sur <a href="https://github.com/mesa-black/facteur">GitHub</a>.</p>
-  <p>Inventaire cryptographique de ce site, signé et daté : <a href="audit/report.html">vérifiable sans nous</a>. Signaler une faille : <a href="/.well-known/security.txt">security.txt</a>.</p>
+  <p>Facteur est un outil <a href="https://mesa.black/services/" target="_blank" rel="noopener">BlackMesa</a>, comme <a href="https://github.com/mesa-black/sablier" target="_blank" rel="noopener">Sablier</a> et <a href="https://stellar.mesa.black/" target="_blank" rel="noopener">Stellar</a>. Code source sous licence MIT sur <a href="https://github.com/mesa-black/facteur" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p>Inventaire cryptographique de ce site, signé et daté : <a href="audit/report.html" target="_blank" rel="noopener">vérifiable sans nous</a>. Signaler une faille : <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a>.</p>
 </footer>
 
 </body>
