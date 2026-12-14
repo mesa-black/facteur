@@ -30,7 +30,7 @@
 		-Server
 	}
 
-	@assets path *.css *.woff2 *.svg
+	@assets path *.woff2 *.svg
 	header @assets Cache-Control "public, max-age=3600"
 
 	header {
@@ -39,6 +39,11 @@
 		}
 		Cache-Control "no-cache"
 	}
+
+	# The stylesheet changes with the page: asked again every time, with its
+	# ETag, so a new look never waits an hour behind a cached one.
+	@css path *.css
+	header @css Cache-Control "no-cache"
 
 	@signature path *.sig
 	header @signature Content-Type "application/json; charset=utf-8"

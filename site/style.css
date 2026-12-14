@@ -74,12 +74,19 @@ code { font: .86em var(--mono); background: color-mix(in srgb, var(--ink) 6%, tr
 .top, main, .foot p { max-width: 68rem; margin: 0 auto; padding-inline: clamp(1.1rem, 5vw, 2.5rem); }
 
 .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: 1.3rem; }
-.brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font: 300 1.45rem var(--title); letter-spacing: -.01em; }
+/* The name as a rubber stamp would print it: the machine face, capitals,
+   wide apart. The titles keep the serif. */
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); text-decoration: none; font: 400 1.05rem var(--mono); text-transform: uppercase; letter-spacing: .28em; }
 .brand-mark { width: 1.5rem; color: var(--accent); }
 .brand-mark rect, .brand-mark path { stroke-width: 1.6; }
 .top nav { display: flex; gap: 1.4rem; flex-wrap: wrap; font: 500 .86rem var(--text); }
 .top nav a { color: var(--soft); text-decoration: none; }
 .top nav a:hover { color: var(--ink); }
+.langs { display: inline-flex; gap: .45rem; padding-left: 1.4rem; border-left: 1px solid var(--line); font: 400 .74rem var(--mono); letter-spacing: .1em; }
+/* A hairline between the languages, as between the groups. */
+.langs a + a { padding-left: .45rem; border-left: 1px solid var(--line); }
+.top nav .langs a { color: var(--faint); }
+.top nav .langs a.is-current { color: var(--ink); }
 .top nav .gh { color: var(--ink); }
 .top nav .gh::after { content: " ↗"; color: var(--accent); }
 

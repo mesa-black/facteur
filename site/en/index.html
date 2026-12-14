@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facteur — who writes in your name?</title>
+<meta name="description" content="Facteur reads the DMARC and TLS-RPT reports mail servers send about your domain, offline, and tells you whether you can go to p=reject and MTA-STS enforce.">
+<link rel="alternate" hreflang="fr" href="https://facteur.mesa.black/">
+<link rel="alternate" hreflang="en" href="https://facteur.mesa.black/en/">
+<link rel="alternate" hreflang="es" href="https://facteur.mesa.black/es/">
+<link rel="alternate" hreflang="x-default" href="https://facteur.mesa.black/en/">
+<link rel="stylesheet" href="../style.css?v=dcdce4972e">
+</head>
+<body>
+
+<div class="airmail" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#">
+    <svg class="brand-mark" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M2 3l18 13L38 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    Facteur
+  </a>
+  <nav>
+    <a href="#reads">What it reads</a>
+    <a href="#sample">Example</a>
+    <a href="#install">Install</a>
+    <span class="langs"><a href="/" hreflang="fr" lang="fr">FR</a><a href="/en/" hreflang="en" lang="en" class="is-current" aria-current="true">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></span>
+    <a class="gh" href="https://github.com/mesa-black/facteur" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tag">Open source · MIT · offline</p>
+      <h1>Who writes in your name?<br><span>Facteur tells you.</span></h1>
+      <p class="lead">Every day, Gmail, Outlook and the others send your domain reports nobody opens: who wrote in your name, what failed, which server could not deliver to you encrypted. Facteur reads them on your machine and tells you, plainly, whether you can tighten the screws: <code>p=reject</code> for DMARC, <code>enforce</code> for MTA-STS.</p>
+      <p class="actions">
+        <a class="btn" href="#install">Install Facteur</a>
+        <a class="btn ghost" href="#sample">See what it says</a>
+      </p>
+    </div>
+
+    <!-- A stamp with its perforations, an envelope sealed by a padlock, and a
+         postmark cancelling it: drawn here, nobody's picture. -->
+    <figure class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <defs>
+          <pattern id="dots-h" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="7" fill="#000"/></pattern>
+          <mask id="stamp-edge">
+            <rect x="50" y="40" width="300" height="340" fill="#fff"/>
+            <rect x="39" y="29" width="322" height="22" fill="url(#dots-h)"/>
+            <rect x="39" y="369" width="322" height="22" fill="url(#dots-h)"/>
+            <rect x="39" y="29" width="22" height="362" fill="url(#dots-h)"/>
+            <rect x="339" y="29" width="22" height="362" fill="url(#dots-h)"/>
+          </mask>
+        </defs>
+        <g class="stamp" transform="rotate(-3 200 210)">
+          <rect x="50" y="40" width="300" height="340" mask="url(#stamp-edge)" class="stamp-paper"/>
+          <rect x="74" y="64" width="252" height="292" class="stamp-field"/>
+          <!-- the envelope -->
+          <g class="env" transform="translate(110 150)">
+            <rect width="180" height="120" rx="6"/>
+            <path d="M4 8 90 70 176 8"/>
+            <path d="M4 116 70 58M176 116 110 58" opacity=".45"/>
+          </g>
+          <!-- the padlock on the flap -->
+          <g class="lock" transform="translate(178 196)">
+            <path d="M8 18v-8a14 14 0 0 1 28 0v8"/>
+            <rect x="0" y="18" width="44" height="34" rx="5"/>
+            <circle cx="22" cy="33" r="4"/><path d="M22 37v7"/>
+          </g>
+          <text x="160" y="112" class="stamp-word">DMARC · TLS</text>
+          <text x="96" y="338" class="stamp-value">0 €</text>
+          <text x="304" y="338" class="stamp-country" text-anchor="end">MIT</text>
+        </g>
+        <!-- the postmark: a ring with the words, and the wavy cancellation -->
+        <g class="postmark" transform="translate(318 104) rotate(12)">
+          <circle r="70"/><circle r="50"/>
+          <path id="ring" d="M-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0" fill="none" stroke="none"/>
+          <text class="pm-ring"><textPath href="#ring" startOffset="0">OFFLINE · READ ON YOUR MACHINE ·</textPath></text>
+          <text class="pm-day" y="-3" text-anchor="middle">RFC</text>
+          <text class="pm-year" y="16" text-anchor="middle">7489·8460</text>
+        </g>
+        <g class="waves" transform="translate(214 132) rotate(12)">
+          <path d="M0 0c20-12 40 12 60 0s40 12 60 0 40 12 60 0 40 12 60 0"/>
+          <path d="M0 18c20-12 40 12 60 0s40 12 60 0 40 12 60 0 40 12 60 0"/>
+          <path d="M0 36c20-12 40 12 60 0s40 12 60 0 40 12 60 0 40 12 60 0"/>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="letters" id="reads">
+    <h2 class="section-title">Two letters nobody reads</h2>
+    <div class="pair">
+      <article class="letter">
+        <div class="flap" aria-hidden="true"></div>
+        <p class="letter-kind">DMARC · RFC 7489</p>
+        <h3>Who writes in your name</h3>
+        <p>Every mail service that receives a message “from” your domain sends you, every day, the list of who sent it and whether it was signed. Facteur groups them by sender: your mail provider, your newsletter tool, and those who have no business there.</p>
+        <p class="answer"><b>It tells you:</b> whether anything stands in the way of <code>p=reject</code>, and what.</p>
+      </article>
+      <article class="letter">
+        <div class="flap" aria-hidden="true"></div>
+        <p class="letter-kind">TLS-RPT · RFC 8460</p>
+        <h3>Who could not write to you encrypted</h3>
+        <p>If your domain publishes an MTA-STS policy, senders report every session in which they could not deliver to you encrypted: an expired certificate, a name that does not match, a server missing from the policy.</p>
+        <p class="answer"><b>It tells you:</b> whether MTA-STS can go from <code>testing</code> to <code>enforce</code> without losing mail.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sample" id="sample">
+    <h2 class="section-title">What it answers</h2>
+    <div class="telegram">
+      <p class="telegram-head"><span>TELEGRAM</span><span>facteur --lang=en reports/</span></p>
+<pre><b>DMARC · example.org · policy p=quarantine</b>
+  1 report(s), 2026-12-10 to 2026-12-11 (1 day(s)), from receiver.example
+  43 messages in the domain's name, 40 passed DMARC (93%)
+
+  <i>✗</i>       3  Not authenticated: no signature, no SPF
+             1 address: 198.51.100.7 · receiver.example
+             3 sent to spam
+  <u>✓</u>      40  DKIM example.org (mailer1)
+             1 address: 192.0.2.10 · receiver.example
+
+  → 3 message(s) failed. If those servers are yours, sign their mail
+    with DKIM for this domain before going further; if they are not, it
+    is forged mail, which p=reject refuses.
+
+<b>TLS-RPT · example.org · sts · mode testing</b>
+  122 sessions, 2 failed
+  <i>✗</i>       2  certificate-expired · mx.example.org · sender.example
+
+  → Fix them before enforce.</pre>
+    </div>
+    <p class="note">It exits 0 when everything passed, 1 when something failed: it fits in a scheduled task. <code>--json</code> for a machine.</p>
+  </section>
+
+  <section class="stamps">
+    <h2 class="section-title">What it does not do</h2>
+    <ul>
+      <li><span class="rubber">No network</span><p>It reads files, nothing else. No request, no DNS, no update check calling home.</p></li>
+      <li><span class="rubber">No third party</span><p>Your reports list the address of everybody who writes to you. Handing them to an online service is the very thing it exists to avoid.</p></li>
+      <li><span class="rubber">No mailbox</span><p>It does not log in to your mail and keeps no password. You give it the attachments, or the folder that holds them.</p></li>
+    </ul>
+  </section>
+
+  <section class="install" id="install">
+    <h2 class="section-title">Install</h2>
+    <div class="slip">
+<pre><span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/facteur-darwin-arm64
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+<span class="prompt">$</span> shasum -a 256 -c SHA256SUMS --ignore-missing
+<span class="prompt">$</span> gh attestation verify facteur-darwin-arm64 --repo mesa-black/facteur
+<span class="prompt">$</span> chmod +x facteur-darwin-arm64 &amp;&amp; mv facteur-darwin-arm64 /usr/local/bin/facteur
+<span class="prompt">$</span> facteur ~/Downloads/*.xml.gz ~/Downloads/*.json.gz</pre>
+    </div>
+    <p class="note">One binary per system, with no dependency, from the <a href="https://github.com/mesa-black/facteur/releases" target="_blank" rel="noopener">releases page</a>: macOS and Linux (Intel and ARM), Windows. The checksum says the file is the one published; the attestation, that our pipeline built it from the release's tag. With Go: <code>go install github.com/mesa-black/facteur/cmd/facteur@latest</code>.</p>
+    <p class="note">It reads <code>.xml</code>, <code>.json</code>, their <code>.gz</code> and <code>.zip</code> archives, as they arrive as attachments. A report sent twice is counted once; a file claiming to decompress into gigabytes is refused.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="airmail thin" aria-hidden="true"></div>
+  <p>Facteur is a <a href="https://mesa.black/en/services/" target="_blank" rel="noopener">BlackMesa</a> tool, like <a href="https://github.com/mesa-black/sablier" target="_blank" rel="noopener">Sablier</a> and <a href="https://stellar.mesa.black/?lang=en" target="_blank" rel="noopener">Stellar</a>. Source code under the MIT licence on <a href="https://github.com/mesa-black/facteur" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p>This site's cryptographic inventory, signed and dated: <a href="../audit/en/report.html" target="_blank" rel="noopener">verifiable without us</a>. Report a vulnerability: <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a>.</p>
+</footer>
+
+</body>
+</html>

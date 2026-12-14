@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Facteur — qui écrit en votre nom ?</title>
 <meta name="description" content="Facteur lit les rapports DMARC et TLS-RPT que les serveurs de messagerie envoient sur votre domaine, hors ligne, et vous dit si vous pouvez passer en p=reject et MTA-STS en enforce.">
-<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="fr" href="https://facteur.mesa.black/">
+<link rel="alternate" hreflang="en" href="https://facteur.mesa.black/en/">
+<link rel="alternate" hreflang="es" href="https://facteur.mesa.black/es/">
+<link rel="alternate" hreflang="x-default" href="https://facteur.mesa.black/en/">
+<link rel="stylesheet" href="style.css?v=dcdce4972e">
 </head>
 <body>
 
@@ -20,7 +24,8 @@
     <a href="#lit">Ce qu'il lit</a>
     <a href="#exemple">Exemple</a>
     <a href="#installer">Installer</a>
-    <a class="gh" href="https://github.com/mesa-black/facteur">GitHub</a>
+    <span class="langs"><a href="/" hreflang="fr" lang="fr" class="is-current" aria-current="true">FR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></span>
+    <a class="gh" href="https://github.com/mesa-black/facteur" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
 
@@ -152,7 +157,7 @@
 <span class="prompt">$</span> chmod +x facteur-darwin-arm64 &amp;&amp; mv facteur-darwin-arm64 /usr/local/bin/facteur
 <span class="prompt">$</span> facteur ~/Téléchargements/*.xml.gz ~/Téléchargements/*.json.gz</pre>
     </div>
-    <p class="note">Un binaire par système, sans dépendance, à prendre sur la <a href="https://github.com/mesa-black/facteur/releases">page des versions</a> : macOS et Linux (Intel et ARM), Windows. L'empreinte dit que le fichier est celui publié ; l'attestation, qu'il a été construit par notre chaîne, à partir du tag de la version. Avec Go : <code>go install github.com/mesa-black/facteur/cmd/facteur@latest</code>.</p>
+    <p class="note">Un binaire par système, sans dépendance, à prendre sur la <a href="https://github.com/mesa-black/facteur/releases" target="_blank" rel="noopener">page des versions</a> : macOS et Linux (Intel et ARM), Windows. L'empreinte dit que le fichier est celui publié ; l'attestation, qu'il a été construit par notre chaîne, à partir du tag de la version. Avec Go : <code>go install github.com/mesa-black/facteur/cmd/facteur@latest</code>.</p>
     <p class="note">Il lit <code>.xml</code>, <code>.json</code>, leurs <code>.gz</code> et les <code>.zip</code>, tels qu'ils arrivent en pièce jointe. Un rapport envoyé deux fois n'est compté qu'une fois ; un fichier qui prétend se décompresser en gigaoctets est refusé.</p>
   </section>
 </main>
