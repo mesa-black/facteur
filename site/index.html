@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facteur — il lit le courrier qui parle de votre courrier</title>
+<meta name="description" content="Facteur lit les rapports DMARC et TLS-RPT que les serveurs de messagerie envoient sur votre domaine, hors ligne, et vous dit si vous pouvez passer en p=reject et MTA-STS en enforce.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="airmail" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#">
+    <svg class="brand-mark" viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="25" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M2 3l18 13L38 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    Facteur
+  </a>
+  <nav>
+    <a href="#lit">Ce qu'il lit</a>
+    <a href="#exemple">Exemple</a>
+    <a href="#installer">Installer</a>
+    <a class="gh" href="https://github.com/mesa-black/facteur">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tag">Open source · MIT · hors ligne</p>
+      <h1>Votre courrier reçoit du courrier.<br><span>Facteur le lit.</span></h1>
+      <p class="lead">Chaque jour, Gmail, Outlook et les autres envoient à votre domaine des rapports que personne n'ouvre : qui a écrit en votre nom, ce qui a échoué, quel serveur n'a pas réussi à vous livrer chiffré. Facteur les lit sur votre machine et vous dit, en clair, si vous pouvez serrer la vis : <code>p=reject</code> pour DMARC, <code>enforce</code> pour MTA-STS.</p>
+      <p class="actions">
+        <a class="btn" href="#installer">Installer Facteur</a>
+        <a class="btn ghost" href="#exemple">Voir ce qu'il dit</a>
+      </p>
+    </div>
+
+    <!-- A stamp with its perforations, an envelope sealed by a padlock, and a
+         postmark cancelling it: drawn here, nobody's picture. -->
+    <figure class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <defs>
+          <pattern id="dots-h" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="7" fill="#000"/></pattern>
+          <mask id="stamp-edge">
+            <rect x="50" y="40" width="300" height="340" fill="#fff"/>
+            <rect x="39" y="29" width="322" height="22" fill="url(#dots-h)"/>
+            <rect x="39" y="369" width="322" height="22" fill="url(#dots-h)"/>
+            <rect x="39" y="29" width="22" height="362" fill="url(#dots-h)"/>
+            <rect x="339" y="29" width="22" height="362" fill="url(#dots-h)"/>
+          </mask>
+        </defs>
+        <g class="stamp" transform="rotate(-3 200 210)">
+          <rect x="50" y="40" width="300" height="340" mask="url(#stamp-edge)" class="stamp-paper"/>
+          <rect x="74" y="64" width="252" height="292" class="stamp-field"/>
+          <!-- the envelope -->
+          <g class="env" transform="translate(110 150)">
+            <rect width="180" height="120" rx="6"/>
+            <path d="M4 8 90 70 176 8"/>
+            <path d="M4 116 70 58M176 116 110 58" opacity=".45"/>
+          </g>
+          <!-- the padlock on the flap -->
+          <g class="lock" transform="translate(178 196)">
+            <path d="M8 18v-8a14 14 0 0 1 28 0v8"/>
+            <rect x="0" y="18" width="44" height="34" rx="5"/>
+            <circle cx="22" cy="33" r="4"/><path d="M22 37v7"/>
+          </g>
+          <text x="160" y="112" class="stamp-word">DMARC · TLS</text>
+          <text x="96" y="338" class="stamp-value">0 €</text>
+          <text x="304" y="338" class="stamp-country" text-anchor="end">MIT</text>
+        </g>
+        <!-- the postmark: a ring with the words, and the wavy cancellation -->
+        <g class="postmark" transform="translate(318 104) rotate(12)">
+          <circle r="70"/><circle r="50"/>
+          <path id="ring" d="M-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0" fill="none" stroke="none"/>
+          <text class="pm-ring"><textPath href="#ring" startOffset="0">HORS LIGNE · LU SUR VOTRE MACHINE ·</textPath></text>
+          <text class="pm-day" y="-3" text-anchor="middle">RFC</text>
+          <text class="pm-year" y="16" text-anchor="middle">7489·8460</text>
+        </g>
+        <g class="waves" transform="translate(214 132) rotate(12)">
+          <path d="M0 0c20-12 40 12 60 0s40 12 60 0 40 12 60 0 40 12 60 0"/>
+          <path d="M0 18c20-12 40 12 60 0s40 12 60 0 40 12 60 0 40 12 60 0"/>
+          <path d="M0 36c20-12 40 12 60 0s40 12 60 0 40 12 60 0 40 12 60 0"/>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="letters" id="lit">
+    <h2 class="section-title">Deux lettres qu'on ne lit jamais</h2>
+    <div class="pair">
+      <article class="letter">
+        <div class="flap" aria-hidden="true"></div>
+        <p class="letter-kind">DMARC · RFC 7489</p>
+        <h3>Qui écrit en votre nom</h3>
+        <p>Chaque messagerie qui reçoit un courriel « de » votre domaine vous envoie, chaque jour, la liste de ceux qui l'ont envoyé et s'ils étaient signés. Facteur les regroupe par expéditeur : votre messagerie, votre outil de lettre d'information, et ceux qui n'ont rien à faire là.</p>
+        <p class="answer"><b>Il vous dit :</b> si quelque chose vous empêche de passer en <code>p=reject</code>, et quoi.</p>
+      </article>
+      <article class="letter">
+        <div class="flap" aria-hidden="true"></div>
+        <p class="letter-kind">TLS-RPT · RFC 8460</p>
+        <h3>Qui n'a pas pu vous écrire chiffré</h3>
+        <p>Si votre domaine publie une politique MTA-STS, les expéditeurs vous signalent chaque session où ils n'ont pas réussi à vous livrer chiffré : certificat expiré, nom qui ne correspond pas, serveur absent de la politique.</p>
+        <p class="answer"><b>Il vous dit :</b> si MTA-STS peut passer de <code>testing</code> à <code>enforce</code> sans perdre de courrier.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sample" id="exemple">
+    <h2 class="section-title">Ce qu'il répond</h2>
+    <div class="telegram">
+      <p class="telegram-head"><span>TÉLÉGRAMME</span><span>facteur --lang=fr rapports/</span></p>
+<pre><b>DMARC · example.org · politique p=quarantine</b>
+  1 rapport(s), du 10/12/2026 au 11/12/2026 (1 jour(s)), de receiver.example
+  43 messages au nom du domaine, 40 passent DMARC (93 %)
+
+  <i>✗</i>       3  Non authentifié : ni signature, ni SPF
+             1 adresse : 198.51.100.7 · receiver.example
+             3 mis en indésirables
+  <u>✓</u>      40  DKIM example.org (mailer1)
+             1 adresse : 192.0.2.10 · receiver.example
+
+  → 3 message(s) en échec. Si ces serveurs sont les vôtres, faites-leur
+    signer le courrier en DKIM pour ce domaine ; sinon, c'est du courrier
+    usurpé, que p=reject refuse.
+
+<b>TLS-RPT · example.org · sts · mode testing</b>
+  122 sessions, 2 en échec
+  <i>✗</i>       2  certificate-expired · mx.example.org · sender.example
+
+  → Corrigez-les avant enforce.</pre>
+    </div>
+    <p class="note">Il sort en code 0 quand tout passe, 1 quand quelque chose échoue : il tient dans une tâche planifiée. <code>--json</code> pour une machine.</p>
+  </section>
+
+  <section class="stamps">
+    <h2 class="section-title">Ce qu'il ne fait pas</h2>
+    <ul>
+      <li><span class="rubber">Aucun réseau</span><p>Il lit des fichiers, rien d'autre. Pas de requête, pas de DNS, pas de mise à jour qui appelle chez nous.</p></li>
+      <li><span class="rubber">Aucun tiers</span><p>Vos rapports listent les adresses de tous ceux qui vous écrivent. Les confier à un service en ligne, c'est la chose qu'il existe pour éviter.</p></li>
+      <li><span class="rubber">Aucune boîte</span><p>Il ne se connecte pas à votre messagerie et ne garde aucun mot de passe. Vous lui donnez les pièces jointes, ou le dossier qui les contient.</p></li>
+    </ul>
+  </section>
+
+  <section class="install" id="installer">
+    <h2 class="section-title">Installer</h2>
+    <div class="slip">
+<pre><span class="prompt">$</span> go install github.com/mesa-black/facteur/cmd/facteur@latest
+<span class="prompt">$</span> facteur ~/Téléchargements/*.xml.gz ~/Téléchargements/*.json.gz</pre>
+    </div>
+    <p class="note">Un seul binaire, sans dépendance. Il lit <code>.xml</code>, <code>.json</code>, leurs <code>.gz</code> et les <code>.zip</code>, tels qu'ils arrivent en pièce jointe. Un rapport envoyé deux fois n'est compté qu'une fois ; un fichier qui prétend se décompresser en gigaoctets est refusé.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="airmail thin" aria-hidden="true"></div>
+  <p>Facteur est un outil <a href="https://mesa.black/services/">BlackMesa</a>, comme <a href="https://github.com/mesa-black/sablier">Sablier</a> et <a href="https://stellar.mesa.black/">Stellar</a>. Code source sous licence MIT sur <a href="https://github.com/mesa-black/facteur">GitHub</a>.</p>
+</footer>
+
+</body>
+</html>

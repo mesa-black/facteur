@@ -1,0 +1,159 @@
+/*
+ * Facteur — a registered letter: white paper, black ink, one vermilion for
+ * what matters, the colour of a postmark. Fine faces, hairlines, drawings
+ * made of a single stroke. Nothing else is coloured.
+ *
+ * The fonts are served from here, like everything else: Fraunces at its
+ * lightest for titles, Inter for text, JetBrains Mono for what the tool says.
+ * WOFF2 from Fontsource, latin subset, under the SIL Open Font License
+ * (fonts/LICENSE-*.txt).
+ */
+
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-300-italic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+    --paper: #fbfaf7;
+    --card: #ffffff;
+    --ink: #111111;
+    --soft: #5c5c5c;
+    --faint: #8a8a8a;
+    --line: #e6e3dc;
+    --accent: #e0452a;
+    --title: "Fraunces", Georgia, serif;
+    --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #121211;
+        --card: #1a1a19;
+        --ink: #efede8;
+        --soft: #a8a6a0;
+        --faint: #7c7a75;
+        --line: #2b2a27;
+        --accent: #f0654b;
+    }
+}
+
+* { box-sizing: border-box; }
+
+/* A guilloché rosette behind every section (guilloche.py): the interlaced
+   curves engraved on stamps and banknotes so that nobody copies them by hand,
+   as the Observatoire has its star chart and the blog its contour map. A
+   mask, so the page gives it its colour; fixed, faint, off the top right
+   corner. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -14rem -16rem auto auto;
+    z-index: -1;
+    width: min(62rem, 140vw);
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: var(--accent);
+    -webkit-mask: url("guilloche.svg") no-repeat 0 0 / 100%;
+    mask: url("guilloche.svg") no-repeat 0 0 / 100%;
+    opacity: .14;
+}
+@media (prefers-color-scheme: dark) { body::before { opacity: .16; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.7 var(--text); -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+code { font: .86em var(--mono); background: color-mix(in srgb, var(--ink) 6%, transparent); padding: .1em .35em; border-radius: 4px; }
+
+/* One vermilion hairline across the top: the band of a registered letter. */
+.airmail { height: 3px; background: var(--accent); }
+.airmail.thin { height: 1px; background: var(--line); margin-bottom: 1.6rem; }
+
+.top, main, .foot p { max-width: 68rem; margin: 0 auto; padding-inline: clamp(1.1rem, 5vw, 2.5rem); }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: 1.3rem; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font: 300 1.45rem var(--title); letter-spacing: -.01em; }
+.brand-mark { width: 1.5rem; color: var(--accent); }
+.brand-mark rect, .brand-mark path { stroke-width: 1.6; }
+.top nav { display: flex; gap: 1.4rem; flex-wrap: wrap; font: 500 .86rem var(--text); }
+.top nav a { color: var(--soft); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+.top nav .gh { color: var(--ink); }
+.top nav .gh::after { content: " ↗"; color: var(--accent); }
+
+/* ---------------------------------------------------------------- hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2.5rem, 7vw, 5.5rem); }
+.tag { margin: 0 0 1.4rem; font: 400 .76rem var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
+.hero h1 { margin: 0; font: 300 clamp(2.6rem, 6.4vw, 5rem)/1.02 var(--title); letter-spacing: -.025em; }
+.hero h1 span { font-style: italic; color: var(--accent); }
+.lead { max-width: 35rem; margin: 1.8rem 0 0; font-size: 1.12rem; color: var(--soft); }
+.actions { display: flex; gap: .7rem; flex-wrap: wrap; margin: 2.2rem 0 0; }
+.btn { display: inline-block; padding: .78rem 1.35rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 .92rem var(--text); text-decoration: none; border: 1px solid var(--ink); transition: background .15s, border-color .15s, color .15s; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); color: var(--ink); background: transparent; }
+
+/* The stamp, drawn in one fine stroke; the postmark in vermilion. */
+.hero-art { margin: 0; }
+.hero-art svg { width: 100%; height: auto; display: block; }
+.stamp-paper { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.stamp-field { fill: none; stroke: var(--ink); stroke-width: 1; }
+.env rect, .env path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.lock path, .lock rect { fill: var(--card); stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+.lock circle { fill: var(--accent); }
+.stamp-word { font: 400 15px var(--mono); fill: var(--ink); text-anchor: middle; letter-spacing: 3px; }
+.stamp-value, .stamp-country { font: 300 24px var(--title); fill: var(--ink); }
+.postmark circle { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.pm-ring { font: 400 9.5px var(--mono); fill: var(--accent); letter-spacing: 1.4px; }
+.pm-day { font: 300 22px var(--title); fill: var(--accent); letter-spacing: 2px; }
+.pm-year { font: 400 9.5px var(--mono); fill: var(--accent); letter-spacing: 1px; }
+.waves path { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; }
+
+/* ---------------------------------------------------------------- sections */
+.letters, .sample, .stamps, .install { padding-block: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--line); }
+.section-title { margin: 0 0 2rem; font: 400 .76rem var(--mono); text-transform: uppercase; letter-spacing: .16em; color: var(--faint); }
+.section-title::before { content: "— "; color: var(--accent); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.letter { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3.2rem 1.9rem 1.9rem; overflow: hidden; }
+/* The flap: two hairlines meeting under the top edge. */
+.flap { position: absolute; inset: 0 0 auto 0; height: 2.3rem; background:
+    linear-gradient(to bottom right, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)) left / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)) right / 50% 100% no-repeat; }
+.letter-kind { margin: 0; font: 400 .74rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.letter h3 { margin: .5rem 0 .9rem; font: 300 1.85rem/1.15 var(--title); letter-spacing: -.01em; }
+.letter p { margin: 0 0 1rem; color: var(--soft); }
+.letter p.answer { padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink); font-size: .98rem; }
+.answer b { font-weight: 600; }
+
+/* The answer, as the tool prints it. */
+.telegram { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.telegram-head { margin: 0; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .7rem 1.2rem; border-bottom: 1px solid var(--line); font: 400 .74rem var(--mono); letter-spacing: .12em; color: var(--faint); }
+.telegram-head span:last-child { letter-spacing: 0; color: var(--soft); }
+.telegram pre { margin: 0; padding: 1.3rem 1.3rem 1.5rem; overflow-x: auto; font: .84rem/1.7 var(--mono); color: var(--ink); }
+.telegram pre b { font-weight: 400; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.telegram pre i { color: var(--accent); font-style: normal; }
+.telegram pre u { color: var(--soft); text-decoration: none; }
+.note { color: var(--soft); font-size: .96rem; max-width: 44rem; }
+
+/* What it does not do: a fine vermilion frame, slightly crooked, as a stamp
+   pressed by hand. */
+.stamps ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem; }
+.rubber { display: inline-block; margin-bottom: 1rem; padding: .3rem .75rem; font: 400 .8rem var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; outline: 1px solid var(--accent); outline-offset: 2px; transform: rotate(-3deg); }
+.stamps li:nth-child(2) .rubber { transform: rotate(2deg); }
+.stamps li:nth-child(3) .rubber { transform: rotate(-1.5deg); }
+.stamps p { margin: 0; color: var(--soft); }
+
+.slip { background: var(--ink); color: var(--paper); border-radius: 10px; padding: 1.2rem 1.4rem; overflow-x: auto; }
+.slip pre { margin: 0; font: .86rem/1.8 var(--mono); }
+.prompt { color: var(--accent); user-select: none; }
+
+.foot { margin-top: 1rem; padding-bottom: 2.5rem; color: var(--faint); font: 400 .86rem var(--text); }
+
+@media (max-width: 820px) {
+    .hero, .pair, .stamps ul { grid-template-columns: 1fr; }
+    .hero-art { max-width: 21rem; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
