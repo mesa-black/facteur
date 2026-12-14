@@ -1,6 +1,6 @@
 # Facteur
 
-Your mail gets mail. Every day, the servers that receive messages in your
+Who writes in your name? Every day, the servers that receive messages in your
 domain's name send it reports nobody opens: who wrote as you, what failed,
 which server could not deliver to you encrypted. **Facteur reads them on your
 machine and tells you, plainly, whether you can tighten the screws:
