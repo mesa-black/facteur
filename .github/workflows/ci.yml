@@ -47,3 +47,172 @@ jobs:
             --out="$RUNNER_TEMP/report.html" \
             --lang=en \
             --no-probe
+
+  # ---------------------------------------------------------------- delivery
+  # The website only, and only for a push to main once the checks pass.
+  image:
+    name: Image
+    needs: [test, cryptography]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    # The repository's default token is read-only; this job alone may write
+    # packages, with the run's own GITHUB_TOKEN, which expires with it.
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v7
+      -
+        name: Set up Buildx
+        uses: docker/setup-buildx-action@v4
+      -
+        name: Log in to ghcr.io
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      -
+        # Tagged with the full commit SHA, never `latest`: the deployment
+        # repository names exactly which build runs.
+        name: Build and push
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/mesa-black/facteur:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.description=The website of Facteur, served by Caddy
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      -
+        # HIGH or CRITICAL with a fix published: the job stops here, before
+        # the attestation, so this digest is never deployed.
+        name: Known vulnerabilities with a fix
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          docker run --rm aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image "ghcr.io/mesa-black/facteur@$DIGEST" --platform linux/amd64 --scanners vuln \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+            --skip-version-check --disable-telemetry
+      -
+        # Build provenance (SLSA), signed through Sigstore with the run's own
+        # identity. Three tries, two then five minutes apart, no bypass: the
+        # last failure stops the job and the digest is never deployed.
+        name: Attest the build's provenance
+        id: attest
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/facteur
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+      -
+        name: Wait before the second try
+        if: steps.attest.outcome == 'failure'
+        run: sleep 120
+      -
+        name: Attest the build's provenance (second try)
+        id: attest-again
+        if: steps.attest.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 3
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/facteur
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+      -
+        name: Wait before the last try
+        if: steps.attest-again.outcome == 'failure'
+        run: sleep 300
+      -
+        # The barrier: no bypass.
+        name: Attest the build's provenance (last try)
+        if: steps.attest-again.outcome == 'failure'
+        timeout-minutes: 3
+        uses: actions/attest@v4
+        with:
+          subject-name: ghcr.io/mesa-black/facteur
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
+  # GitOps: CI never talks to the cluster. It changes one line in the
+  # deployment repository, and Argo CD does the rest.
+  deploy:
+    name: Deploy via Argo CD
+    needs: image
+    permissions:
+      contents: read
+      attestations: read
+    runs-on: ubuntu-26.04
+    concurrency:
+      group: deploy-facteur
+      cancel-in-progress: false
+    steps:
+      -
+        # Deployed only if GitHub attests that this digest was built by this
+        # repository's own workflow, on main.
+        name: Check the build provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: |
+          gh attestation verify "oci://ghcr.io/mesa-black/facteur@$DIGEST" \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" \
+            --source-ref refs/heads/main
+      -
+        # A deploy key with write access to k3s-stack, and to nothing else.
+        name: Checkout the deployment repository
+        uses: actions/checkout@v7
+        with:
+          repository: mesa-black/k3s-stack
+          ssh-key: ${{ secrets.K3S_STACK_DEPLOY_KEY }}
+          path: k3s-stack
+      -
+        # The tag names the commit, the digest the bytes.
+        name: Point the website at this build
+        working-directory: k3s-stack
+        env:
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: |
+          case "$DIGEST" in sha256:*) ;; *) echo "no digest for facteur" >&2; exit 1 ;; esac
+          yq -i "(.images[] | select(.name == \"ghcr.io/mesa-black/facteur\")) |= (.newTag = \"${{ github.sha }}\" | .digest = \"$DIGEST\")" \
+            spoke/apps/facteur/kustomization.yaml
+          git diff --stat
+      -
+        name: Commit and push
+        working-directory: k3s-stack
+        env:
+          SUBJECT: ${{ github.event.head_commit.message }}
+        run: |
+          git diff --quiet && { echo "already deployed"; exit 0; }
+          subject=${SUBJECT%%$'\n'*}
+          git config user.name 'facteur CI'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -a -F - <<MSG
+          facteur: deploy ${GITHUB_SHA::7}
+
+          ${subject}
+
+          https://github.com/${{ github.repository }}/commit/${{ github.sha }}
+          MSG
+          for attempt in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((attempt * 3))
+          done
+          exit 1

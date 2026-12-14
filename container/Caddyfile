@@ -1,0 +1,60 @@
+# Caddy inside the image: the website on :8080, plain HTTP, behind the
+# cluster's ingress. The same headers as the blog's (mesa.black), whose
+# Caddyfile says why each is what it is.
+{
+	admin off
+	persist_config off
+	auto_https off
+	grace_period 10s
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+	file_server
+
+	handle_errors {
+		header -Server
+		respond "{err.status_code} {err.status_text}" {err.status_code}
+	}
+
+	header {
+		# No script on the page, and nothing loaded from elsewhere.
+		Content-Security-Policy "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), browsing-topics=()"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		-Server
+	}
+
+	@assets path *.css *.woff2 *.svg
+	header @assets Cache-Control "public, max-age=3600"
+
+	header {
+		match {
+			header Content-Type text/html*
+		}
+		Cache-Control "no-cache"
+	}
+
+	@signature path *.sig
+	header @signature Content-Type "application/json; charset=utf-8"
+	@token path *.tsr
+	header @token Content-Type "application/timestamp-reply"
+	@anchor path *.ots
+	header @anchor Content-Type "application/octet-stream"
+	@securitytxt path /.well-known/security.txt
+	header @securitytxt Content-Type "text/plain; charset=utf-8"
+
+	# The inventory is a self-contained document with its own styles inline.
+	@selfcontained path /audit/*
+	header @selfcontained {
+		>Content-Security-Policy "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		>Cache-Control "no-cache"
+	}
+
+	# No access log: nothing here needs visitors' addresses.
+}
