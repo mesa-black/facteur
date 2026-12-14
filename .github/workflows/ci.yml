@@ -40,7 +40,7 @@ jobs:
       -
         # A tag, not a branch: this decides whether the build passes.
         name: Get Sablier
-        run: git clone --depth 1 --branch v0.19.0 https://github.com/mesa-black/sablier.git "$RUNNER_TEMP/sablier"
+        run: git clone --depth 1 --branch v0.20.0 https://github.com/mesa-black/sablier.git "$RUNNER_TEMP/sablier"
       -
         name: Inventory the cryptography
         run: |
