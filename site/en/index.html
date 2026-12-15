@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://facteur.mesa.black/en/">
 <link rel="alternate" hreflang="es" href="https://facteur.mesa.black/es/">
 <link rel="alternate" hreflang="x-default" href="https://facteur.mesa.black/en/">
-<link rel="stylesheet" href="../style.css?v=dcdce4972e">
+<link rel="stylesheet" href="../style.css?v=d4ce4e34f9">
 </head>
 <body>
 
@@ -89,6 +89,30 @@
         </g>
       </svg>
     </figure>
+  </section>
+
+  <section class="origin" id="why">
+    <h2 class="section-title">Where these files come from</h2>
+    <div class="origin-grid">
+      <div class="origin-text">
+      <h3>Because you did things right.</h3>
+      <p>So that nobody can write in your name, and your mail reaches you encrypted, you publish two records in your domain's DNS: DMARC and TLS-RPT. Each one gives an address, <code>rua=</code>, where the reports go.</p>
+      <p>From the next day, Gmail, Outlook, Yahoo and the others send it an attachment every day: a <code>.zip</code> or a <code>.gz</code> full of XML or JSON. The domain's administrator receives them, and most stay unopened, when they don't end up in the spam folder.</p>
+      <p>We lived it. Wanting to get the mail of <code>mesa.black</code> right, we published both records, and the attachments started coming in. Facteur is the tool we wrote to read them.</p>
+      </div>
+      <div class="origin-proof" role="group" aria-label="What you publish, and what you receive">
+        <div class="slip">
+<pre><span class="prompt">_dmarc.example.org</span> TXT
+  "v=DMARC1; p=quarantine; <b>rua=mailto:reports@example.org</b>"
+<span class="prompt">_smtp._tls.example.org</span> TXT
+  "v=TLSRPTv1; <b>rua=mailto:reports@example.org</b>"</pre>
+        </div>
+        <div class="telegram">
+          <p class="telegram-head"><span>INBOX</span><span>reports@example.org</span></p>
+<pre class="inbox"><span>google.com!example.org!1765843200!1765929599.zip</span><span>enterprise.protection.outlook.com!example.org!1765843200!1765929600.xml.gz</span><span>google.com!example.org!1765843200!1765929599!001.json.gz</span><span>yahoo.com!example.org!1765843200!1765929599.xml.gz</span><span><u>… every day, from every mail provider</u></span></pre>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="letters" id="reads">

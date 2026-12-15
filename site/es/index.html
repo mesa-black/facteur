@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://facteur.mesa.black/en/">
 <link rel="alternate" hreflang="es" href="https://facteur.mesa.black/es/">
 <link rel="alternate" hreflang="x-default" href="https://facteur.mesa.black/en/">
-<link rel="stylesheet" href="../style.css?v=dcdce4972e">
+<link rel="stylesheet" href="../style.css?v=d4ce4e34f9">
 </head>
 <body>
 
@@ -89,6 +89,30 @@
         </g>
       </svg>
     </figure>
+  </section>
+
+  <section class="origin" id="por-que">
+    <h2 class="section-title">De dónde vienen estos archivos</h2>
+    <div class="origin-grid">
+      <div class="origin-text">
+      <h3>Porque hizo las cosas bien.</h3>
+      <p>Para que nadie pueda escribir en su nombre, y para que su correo le llegue cifrado, se publican dos registros en el DNS del dominio: DMARC y TLS-RPT. Cada uno indica una dirección, <code>rua=</code>, a la que enviar los informes.</p>
+      <p>Desde el día siguiente, Gmail, Outlook, Yahoo y los demás envían allí un adjunto cada día: un <code>.zip</code> o un <code>.gz</code> lleno de XML o de JSON. Los recibe el administrador del dominio, y la mayoría se quedan sin abrir, cuando no acaban en la carpeta de spam.</p>
+      <p>Lo vivimos. Queriendo hacer bien las cosas con el correo de <code>mesa.black</code>, publicamos ambos registros y los adjuntos empezaron a llegar. Facteur es la herramienta que escribimos para leerlos.</p>
+      </div>
+      <div class="origin-proof" role="group" aria-label="Lo que se publica, y lo que se recibe">
+        <div class="slip">
+<pre><span class="prompt">_dmarc.example.org</span> TXT
+  "v=DMARC1; p=quarantine; <b>rua=mailto:informes@example.org</b>"
+<span class="prompt">_smtp._tls.example.org</span> TXT
+  "v=TLSRPTv1; <b>rua=mailto:informes@example.org</b>"</pre>
+        </div>
+        <div class="telegram">
+          <p class="telegram-head"><span>BUZÓN</span><span>informes@example.org</span></p>
+<pre class="inbox"><span>google.com!example.org!1765843200!1765929599.zip</span><span>enterprise.protection.outlook.com!example.org!1765843200!1765929600.xml.gz</span><span>google.com!example.org!1765843200!1765929599!001.json.gz</span><span>yahoo.com!example.org!1765843200!1765929599.xml.gz</span><span><u>… cada día, de cada proveedor de correo</u></span></pre>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="letters" id="reads">

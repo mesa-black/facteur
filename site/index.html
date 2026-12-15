@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://facteur.mesa.black/en/">
 <link rel="alternate" hreflang="es" href="https://facteur.mesa.black/es/">
 <link rel="alternate" hreflang="x-default" href="https://facteur.mesa.black/en/">
-<link rel="stylesheet" href="style.css?v=dcdce4972e">
+<link rel="stylesheet" href="style.css?v=d4ce4e34f9">
 </head>
 <body>
 
@@ -89,6 +89,30 @@
         </g>
       </svg>
     </figure>
+  </section>
+
+  <section class="origin" id="pourquoi">
+    <h2 class="section-title">D'où viennent ces fichiers</h2>
+    <div class="origin-grid">
+      <div class="origin-text">
+      <h3>Parce que vous avez bien fait les choses.</h3>
+      <p>Pour que personne ne puisse écrire en votre nom, et que votre courrier vous arrive chiffré, on publie dans le DNS de son domaine deux enregistrements&nbsp;: DMARC et TLS-RPT. Chacun donne une adresse, <code>rua=</code>, où envoyer les comptes rendus.</p>
+      <p>Dès le lendemain, Gmail, Outlook, Yahoo et les autres y envoient chaque jour une pièce jointe&nbsp;: un <code>.zip</code> ou un <code>.gz</code> plein de XML ou de JSON. C'est l'administrateur du domaine qui les reçoit, et la plupart restent fermées, quand elles ne finissent pas dans les indésirables.</p>
+      <p>Nous l'avons vécu. En voulant être carrés sur la messagerie de <code>mesa.black</code>, nous avons publié ces deux enregistrements, et les pièces jointes ont commencé à arriver. Facteur est l'outil que nous avons écrit pour les lire.</p>
+      </div>
+      <div class="origin-proof" role="group" aria-label="Ce qu'on publie, et ce qu'on reçoit">
+        <div class="slip">
+<pre><span class="prompt">_dmarc.example.org</span> TXT
+  "v=DMARC1; p=quarantine; <b>rua=mailto:rapports@example.org</b>"
+<span class="prompt">_smtp._tls.example.org</span> TXT
+  "v=TLSRPTv1; <b>rua=mailto:rapports@example.org</b>"</pre>
+        </div>
+        <div class="telegram">
+          <p class="telegram-head"><span>BOÎTE</span><span>rapports@example.org</span></p>
+<pre class="inbox"><span>google.com!example.org!1765843200!1765929599.zip</span><span>enterprise.protection.outlook.com!example.org!1765843200!1765929600.xml.gz</span><span>google.com!example.org!1765843200!1765929599!001.json.gz</span><span>yahoo.com!example.org!1765843200!1765929599.xml.gz</span><span><u>… chaque jour, de chaque messagerie</u></span></pre>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="letters" id="lit">
