@@ -54,3 +54,10 @@ audit: ## Write the signed, timestamped cryptographic inventory into site/audit
 
 anchor: ## Complete the Bitcoin anchoring of the inventory, hours after make audit
 	@for dir in site/audit site/audit/en; do $(SABLIER) anchor "$$dir/report.html.ots" --lang=fr; done
+
+# The site's declaration in the format of draft-nadaud-crypto-declaration: the
+# decisions of sablier.json for facteur.mesa.black, signed in full by both halves of the
+# repository's key, served at /.well-known/crypto-declaration.json. It prints
+# the TXT record that binds the key to the domain, at _crypto-declaration.
+declaration: ## Write /.well-known/crypto-declaration.json and print its DNS record
+	@$(SABLIER) publish-declaration sablier.json --host=facteur.mesa.black --sign=$(KEY_IN) --out=site/.well-known --lang=fr

@@ -1,0 +1,39 @@
+{
+    "version": 1,
+    "host": "facteur.mesa.black",
+    "declared_by": "Jérôme Nadaud",
+    "declared_on": "2026-12-14",
+    "deadlines": {
+        "deprecation": 2030,
+        "disallowance": 2035,
+        "source": "NIST IR 8547"
+    },
+    "default_lifetime_years": 0,
+    "data": [
+        {
+            "name": "outil et site",
+            "lifetime_years": 0,
+            "scope": [
+                "*.go",
+                "cmd/*",
+                "testdata/*",
+                "site/*"
+            ],
+            "note": "Facteur ne chiffre et ne signe rien : il lit des rapports DMARC et TLS-RPT déposés sur la machine, les décompresse et les résume. Les rapports listent les adresses des serveurs qui écrivent au domaine ; ils restent sur la machine, rien n'est envoyé nulle part. Le site est statique, sans script ni formulaire."
+        },
+        {
+            "name": "chaîne de construction",
+            "lifetime_years": 0,
+            "scope": [
+                ".github/*",
+                "Makefile",
+                "go.mod"
+            ],
+            "note": "La CI vérifie le formatage, vet et les tests dans une image Go épinglée par empreinte. Aucun de ces fichiers ne contient de secret."
+        }
+    ],
+    "keys": {
+        "ed25519": "hPUrKF6kCgay8r+CDBuxk3lT2S3ukmNSYtFr7/S2WL8=",
+        "ml-dsa-65": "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"
+    }
+}
