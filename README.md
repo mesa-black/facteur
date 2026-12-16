@@ -100,6 +100,36 @@ It cannot tell your servers from someone else's. A failing sender is listed
 with its addresses and the receivers that saw it; whether it is yours is for
 you to say.
 
+## Who really writes to you
+
+The other way round: a message that reached you, under a name that is not its
+sender's. The fake "Ameli" messages pass every check: a hacked account at a
+real company sends them, signed, from that company's servers. Mail clients
+show the name, "InfosAmeli", in large, and the domain, `zoomcare.com`, not at
+all.
+
+```
+$ facteur sender --lang=en message.eml
+From: InfosAmeli <contact@m.example.com>
+  receiver.example checked the domain m.example.com: DMARC pass.
+  ✗ Claims to be Ameli, but writes from m.example.com. Ameli writes from ameli.fr, assurance-maladie.fr.
+```
+
+It reads the headers of the message, never its body: the `From` name and
+address, and the DMARC verdict your provider wrote in `Authentication-Results`
+(the topmost one; a sender can write its own lower down). It alarms when the
+name claims a brand the domain does not belong to, when the provider found the
+address forged (`dmarc=fail`), or when the name shows another address. The
+brands and their domains are in [`brands.txt`](brands.txt); `--brands=file`
+adds yours. A brand it does not know passes unnoticed: it narrows the trick,
+it does not end it. Exit status `1` on an alarm.
+
+**In Apple Mail**, `make mail` installs Facteur in `~/.local/bin` and a rule
+script in `~/Library/Application Scripts/com.apple.mail`. Then in Mail:
+Settings › Rules › Add Rule, *Every Message*, perform *Run AppleScript*
+`facteur-sender`. Every new message goes through it and the fake ones turn
+red. For one already received: select it, Message › Apply Rules.
+
 ## Develop
 
 `make test` checks formatting, runs `go vet` and the tests, in a pinned Go

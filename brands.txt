@@ -1,0 +1,33 @@
+# The names that fake messages borrow most in France, and the domains those
+# senders really write from (their subdomains included).
+#
+#   Name: keyword, keyword | domain domain
+#
+# A keyword is matched in the sender's display name as whole words; a capital
+# after a small letter starts a word, so "InfosAmeli" holds "Ameli".
+#
+# Left out on purpose: brands whose domain is also a public mailbox (orange.fr,
+# sfr.fr, free.fr, laposte.net, icloud.com, outlook.com, gmail.com), where
+# anybody can hold an address, and banks, which write from too many domains to
+# list without checking each one.
+
+Ameli: ameli, assurance maladie, cpam | ameli.fr assurance-maladie.fr
+Impôts: impots, impot, dgfip, finances publiques | gouv.fr
+ANTAI: antai, amendes | gouv.fr
+FranceConnect: franceconnect | gouv.fr
+Service Public: service public | service-public.fr gouv.fr
+CAF: caf, allocations familiales | caf.fr
+France Travail: france travail, pole emploi | francetravail.fr pole-emploi.fr
+La Poste: la poste, laposte, colissimo | laposte.fr colissimo.fr
+Chronopost: chronopost | chronopost.fr
+DHL: dhl | dhl.com dhl.fr dhl.de
+UPS: ups | ups.com
+EDF: edf | edf.fr
+Amazon: amazon | amazon.fr amazon.com amazon.de amazon.es amazon.it amazon.co.uk
+PayPal: paypal | paypal.com paypal.fr
+Netflix: netflix | netflix.com
+Apple: apple, icloud | apple.com
+Microsoft: microsoft, office 365, microsoft 365 | microsoft.com microsoft365.com office.com office365.com
+Google: google | google.com
+Vinted: vinted | vinted.fr vinted.com
+Leboncoin: leboncoin | leboncoin.fr

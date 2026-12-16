@@ -1,0 +1,7 @@
+Received: from mx.receiver.example by inbox.receiver.example; Wed, 16 Dec 2026 03:10:00 +0000
+Authentication-Results: mx.receiver.example; spf=pass smtp.mailfrom=assurance-maladie.fr; dkim=pass header.d=assurance-maladie.fr; dmarc=pass header.from=assurance-maladie.fr
+From: "Assurance Maladie" <ne-pas-repondre@assurance-maladie.fr>
+Subject: Votre attestation
+Content-Type: text/plain
+
+Body.

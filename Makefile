@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help test build site
+.PHONY: help test build site mail
 
 # Everything runs in a container: the workstation needs a container engine,
 # not Go. Podman by default; `make test ENGINE=docker` works the same.
@@ -18,6 +18,15 @@ build: ## Build bin/facteur for this machine's system
 	@mkdir -p bin
 	@$(GO) sh -c 'GOOS=$(shell uname -s | tr A-Z a-z) GOARCH=$(shell uname -m | sed s/x86_64/amd64/) CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/facteur ./cmd/facteur'
 	@printf '  bin/facteur\n'
+
+# Apple Mail: Facteur in ~/.local/bin, and the rule's script where Mail looks
+# for scripts it may run.
+MAIL_SCRIPTS = $(HOME)/Library/Application Scripts/com.apple.mail
+mail: build ## Install Facteur and the Apple Mail rule script that turns fake senders red
+	@mkdir -p "$(HOME)/.local/bin" "$(MAIL_SCRIPTS)"
+	@install -m 755 bin/facteur "$(HOME)/.local/bin/facteur"
+	@osacompile -o "$(MAIL_SCRIPTS)/facteur-sender.scpt" mail/facteur-sender.applescript
+	@printf '  ~/.local/bin/facteur\n  %s/facteur-sender.scpt\n' "$(MAIL_SCRIPTS)"
 
 site: ## Serve the website from site/ on http://127.0.0.1:8098
 	@cd site && python3 -m http.server 8098 --bind 127.0.0.1

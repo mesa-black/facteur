@@ -1,0 +1,5 @@
+Authentication-Results: mx.receiver.example; spf=fail smtp.mailfrom=paypal.com; dmarc=fail (p=reject) header.from=paypal.com
+From: "service@paypal.com" <service@paypal.com>
+Subject: Compte suspendu
+
+Body.
