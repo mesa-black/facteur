@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://facteur.mesa.black/en/">
 <link rel="alternate" hreflang="es" href="https://facteur.mesa.black/es/">
 <link rel="alternate" hreflang="x-default" href="https://facteur.mesa.black/en/">
-<link rel="stylesheet" href="../style.css?v=d4ce4e34f9">
+<link rel="stylesheet" href="../style.css?v=2bc9bea81d">
 </head>
 <body>
 
@@ -173,13 +173,37 @@
 
   <section class="install" id="install">
     <h2 class="section-title">Instalar</h2>
-    <div class="slip">
-<pre><span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/facteur-darwin-arm64
+    <div class="os" role="group" aria-label="Su sistema">
+      <input type="radio" name="os" id="os-mac" checked><label for="os-mac">macOS</label>
+      <input type="radio" name="os" id="os-linux"><label for="os-linux">Linux</label>
+      <input type="radio" name="os" id="os-windows"><label for="os-windows">Windows</label>
+      <div class="slip os-mac">
+<pre><span class="prompt">$</span> f=facteur-darwin-arm64   <span class="comment"># Mac Intel: facteur-darwin-amd64</span>
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/$f
 <span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
 <span class="prompt">$</span> shasum -a 256 -c SHA256SUMS --ignore-missing
-<span class="prompt">$</span> gh attestation verify facteur-darwin-arm64 --repo mesa-black/facteur
-<span class="prompt">$</span> chmod +x facteur-darwin-arm64 &amp;&amp; mv facteur-darwin-arm64 /usr/local/bin/facteur
+<span class="prompt">$</span> gh attestation verify $f --repo mesa-black/facteur
+<span class="prompt">$</span> chmod +x $f &amp;&amp; sudo mv $f /usr/local/bin/facteur
+<span class="prompt">$</span> facteur ~/Downloads/*.xml.gz ~/Downloads/*.json.gz</pre>
+      </div>
+      <div class="slip os-linux">
+<pre><span class="prompt">$</span> f=facteur-linux-amd64   <span class="comment"># ARM: facteur-linux-arm64</span>
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/$f
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+<span class="prompt">$</span> sha256sum -c SHA256SUMS --ignore-missing
+<span class="prompt">$</span> gh attestation verify $f --repo mesa-black/facteur
+<span class="prompt">$</span> chmod +x $f &amp;&amp; sudo mv $f /usr/local/bin/facteur
 <span class="prompt">$</span> facteur ~/Descargas/*.xml.gz ~/Descargas/*.json.gz</pre>
+      </div>
+      <div class="slip os-windows">
+<pre><span class="prompt">></span> curl.exe -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/facteur-windows-amd64.exe
+<span class="prompt">></span> curl.exe -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+<span class="prompt">></span> (Get-FileHash .\facteur-windows-amd64.exe).Hash.ToLower()   <span class="comment"># las dos huellas deben ser idénticas</span>
+<span class="prompt">></span> Select-String facteur-windows-amd64.exe .\SHA256SUMS
+<span class="prompt">></span> gh attestation verify facteur-windows-amd64.exe --repo mesa-black/facteur
+<span class="prompt">></span> .\facteur-windows-amd64.exe $HOME\Downloads</pre>
+        <p class="slip-note">PowerShell, Windows 10 u 11. Guarde el <code>.exe</code> en una carpeta del <code>PATH</code> para llamarlo <code>facteur</code> desde cualquier sitio.</p>
+      </div>
     </div>
     <p class="note">Un binario por sistema, sin dependencias, en la <a href="https://github.com/mesa-black/facteur/releases" target="_blank" rel="noopener">página de versiones</a>: macOS y Linux (Intel y ARM), Windows. La huella dice que el archivo es el publicado; la atestación, que nuestra cadena lo construyó a partir de la etiqueta de la versión. Con Go: <code>go install github.com/mesa-black/facteur/cmd/facteur@latest</code>.</p>
     <p class="note">Lee <code>.xml</code>, <code>.json</code>, sus <code>.gz</code> y los <code>.zip</code>, tal como llegan como adjuntos. Un informe enviado dos veces se cuenta una sola; un archivo que pretende descomprimirse en gigabytes se rechaza.</p>

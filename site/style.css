@@ -169,6 +169,20 @@ code { font: .86em var(--mono); background: color-mix(in srgb, var(--ink) 6%, tr
 .slip { background: var(--ink); color: var(--paper); border-radius: 10px; padding: 1.2rem 1.4rem; overflow-x: auto; }
 .slip pre { margin: 0; font: .86rem/1.8 var(--mono); }
 .prompt { color: var(--accent); user-select: none; }
+.comment { color: color-mix(in srgb, var(--paper) 55%, transparent); }
+
+/* The install, one system at a time: three radio buttons and their labels as
+   tabs, no script. The input stays in the page for the keyboard, out of
+   sight. */
+.os { display: grid; grid-template-columns: repeat(3, auto) 1fr; }
+.os > input { position: absolute; opacity: 0; pointer-events: none; }
+.os > label { padding: .45rem 1rem; font: 400 .8rem var(--mono); letter-spacing: .04em; color: var(--soft); border: 1px solid var(--rule, currentColor); border-bottom: 0; border-radius: 8px 8px 0 0; cursor: pointer; margin-right: .3rem; }
+.os > input:checked + label { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.os > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.os > .slip { display: none; grid-column: 1 / -1; border-top-left-radius: 0; }
+#os-mac:checked ~ .os-mac, #os-linux:checked ~ .os-linux, #os-windows:checked ~ .os-windows { display: block; }
+.slip-note { margin: .9rem 0 0; font: 400 .8rem/1.5 var(--text); color: color-mix(in srgb, var(--paper) 70%, transparent); }
+.slip-note code { color: var(--paper); }
 
 .foot { margin-top: 1rem; padding-bottom: 2.5rem; color: var(--faint); font: 400 .86rem var(--text); }
 

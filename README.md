@@ -59,12 +59,37 @@ One static binary per platform is attached to each
 [release](https://github.com/mesa-black/facteur/releases): macOS and Linux
 (amd64, arm64), Windows (amd64). Check it before running it:
 
+macOS (`facteur-darwin-amd64` on an Intel Mac):
+
 ```
-$ curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/facteur-darwin-arm64
+$ f=facteur-darwin-arm64
+$ curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/$f
 $ curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
 $ shasum -a 256 -c SHA256SUMS --ignore-missing
-$ gh attestation verify facteur-darwin-arm64 --repo mesa-black/facteur
-$ chmod +x facteur-darwin-arm64 && mv facteur-darwin-arm64 /usr/local/bin/facteur
+$ gh attestation verify $f --repo mesa-black/facteur
+$ chmod +x $f && sudo mv $f /usr/local/bin/facteur
+```
+
+Linux (`facteur-linux-arm64` on ARM):
+
+```
+$ f=facteur-linux-amd64
+$ curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/$f
+$ curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+$ sha256sum -c SHA256SUMS --ignore-missing
+$ gh attestation verify $f --repo mesa-black/facteur
+$ chmod +x $f && sudo mv $f /usr/local/bin/facteur
+```
+
+Windows, in PowerShell (Windows 10 or 11); the two checksums printed must be
+the same:
+
+```
+> curl.exe -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/facteur-windows-amd64.exe
+> curl.exe -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+> (Get-FileHash .\facteur-windows-amd64.exe).Hash.ToLower()
+> Select-String facteur-windows-amd64.exe .\SHA256SUMS
+> gh attestation verify facteur-windows-amd64.exe --repo mesa-black/facteur
 ```
 
 The checksum says the file is the one published; the attestation says it was
