@@ -23,6 +23,7 @@
   <nav>
     <a href="#lit">Ce qu'il lit</a>
     <a href="#exemple">Exemple</a>
+    <a href="#expediteur">Qui vous écrit</a>
     <a href="#installer">Installer</a>
     <span class="langs"><a href="/" hreflang="fr" lang="fr" class="is-current" aria-current="true">FR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></span>
     <a class="gh" href="https://github.com/mesa-black/facteur" target="_blank" rel="noopener">GitHub</a>
@@ -160,6 +161,29 @@
   → Corrigez-les avant enforce.</pre>
     </div>
     <p class="note">Il sort en code 0 quand tout passe, 1 quand quelque chose échoue : il tient dans une tâche planifiée. <code>--json</code> pour une machine.</p>
+  </section>
+
+  <section class="letters sender" id="expediteur">
+    <h2 class="section-title">Et le courrier que vous recevez</h2>
+    <div class="origin-grid">
+      <div class="origin-text">
+      <h3>Qui vous écrit vraiment</h3>
+      <p>Le 16 décembre, un « InfosAmeli » nous a écrit qu'une somme nous attendait. Le message passait toutes les vérifications : envoyé par les vrais serveurs d'une clinique américaine dont un compte avait été piraté, signé, DMARC <code>pass</code>. Et son nom s'écrivait <code>lnfosAmeIi</code> : un l pour le I, un I pour le l.</p>
+      <p><code>facteur sender</code> lit les en-têtes d'un message, jamais son corps, et compare le nom affiché au domaine qui l'envoie vraiment. Il alerte quand le nom se réclame d'une marque dont le domaine n'est pas le sien, quand il la déguise avec des lettres trompeuses, ou quand l'adresse est usurpée.</p>
+      </div>
+      <div class="telegram">
+        <p class="telegram-head"><span>TÉLÉGRAMME</span><span>facteur sender --lang=fr message.eml</span></p>
+<pre>De : lnfosAmeIi &lt;contact@m.example.com&gt;
+  receiver.example a vérifié le domaine
+  m.example.com : DMARC pass.
+  <i>✗</i> Le nom imite Ameli avec des lettres
+    trompeuses : lnfosAmeIi.
+  <i>✗</i> Se présente comme Ameli, mais écrit
+    depuis m.example.com. Ameli écrit
+    depuis ameli.fr, assurance-maladie.fr.</pre>
+      </div>
+    </div>
+    <p class="note"><b>Dans Apple Mail</b>, une règle « Tous les messages » qui lance le script <a href="https://github.com/mesa-black/facteur/blob/main/mail/facteur-sender.applescript" target="_blank" rel="noopener"><code>mail/facteur-sender.applescript</code></a> passe les faux en rouge, à leur arrivée. Une vingtaine de marques sont connues (<a href="https://github.com/mesa-black/facteur/blob/main/brands.txt" target="_blank" rel="noopener"><code>brands.txt</code></a>), <code>--brands=</code> ajoute les vôtres. Une marque inconnue passe inaperçue : il réduit la ruse, il ne l'abolit pas.</p>
   </section>
 
   <section class="stamps">

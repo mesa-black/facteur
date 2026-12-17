@@ -23,6 +23,7 @@
   <nav>
     <a href="#reads">What it reads</a>
     <a href="#sample">Example</a>
+    <a href="#sender">Who writes to you</a>
     <a href="#install">Install</a>
     <span class="langs"><a href="/" hreflang="fr" lang="fr">FR</a><a href="/en/" hreflang="en" lang="en" class="is-current" aria-current="true">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></span>
     <a class="gh" href="https://github.com/mesa-black/facteur" target="_blank" rel="noopener">GitHub</a>
@@ -160,6 +161,29 @@
   → Fix them before enforce.</pre>
     </div>
     <p class="note">It exits 0 when everything passed, 1 when something failed: it fits in a scheduled task. <code>--json</code> for a machine.</p>
+  </section>
+
+  <section class="letters sender" id="sender">
+    <h2 class="section-title">And the mail you receive</h2>
+    <div class="origin-grid">
+      <div class="origin-text">
+      <h3>Who really writes to you</h3>
+      <p>On 16 December, an “InfosAmeli” wrote to us that a sum was waiting. The message passed every check: sent by the real servers of an American clinic whose account had been hacked, signed, DMARC <code>pass</code>. And its name was spelled <code>lnfosAmeIi</code>: an l for the I, an I for the l.</p>
+      <p><code>facteur sender</code> reads a message's headers, never its body, and compares the name shown with the domain that really sends it. It alarms when the name claims a brand whose domain is not its own, when it disguises it with look-alike letters, or when the address is forged.</p>
+      </div>
+      <div class="telegram">
+        <p class="telegram-head"><span>TELEGRAM</span><span>facteur sender --lang=en message.eml</span></p>
+<pre>From: lnfosAmeIi &lt;contact@m.example.com&gt;
+  receiver.example checked the domain
+  m.example.com: DMARC pass.
+  <i>✗</i> The name imitates Ameli with
+    look-alike letters: lnfosAmeIi.
+  <i>✗</i> Claims to be Ameli, but writes from
+    m.example.com. Ameli writes from
+    ameli.fr, assurance-maladie.fr.</pre>
+      </div>
+    </div>
+    <p class="note"><b>In Apple Mail</b>, an “Every Message” rule running the script <a href="https://github.com/mesa-black/facteur/blob/main/mail/facteur-sender.applescript" target="_blank" rel="noopener"><code>mail/facteur-sender.applescript</code></a> turns the fake ones red as they arrive. About twenty brands are known (<a href="https://github.com/mesa-black/facteur/blob/main/brands.txt" target="_blank" rel="noopener"><code>brands.txt</code></a>); <code>--brands=</code> adds yours. A brand it does not know passes unnoticed: it narrows the trick, it does not end it.</p>
   </section>
 
   <section class="stamps">

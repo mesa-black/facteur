@@ -23,6 +23,7 @@
   <nav>
     <a href="#reads">Qué lee</a>
     <a href="#sample">Ejemplo</a>
+    <a href="#remitente">Quién le escribe</a>
     <a href="#install">Instalar</a>
     <span class="langs"><a href="/" hreflang="fr" lang="fr">FR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es" class="is-current" aria-current="true">ES</a></span>
     <a class="gh" href="https://github.com/mesa-black/facteur" target="_blank" rel="noopener">GitHub</a>
@@ -160,6 +161,29 @@
   → Fix them before enforce.</pre>
     </div>
     <p class="note">La herramienta habla inglés y francés; la salida de arriba es la inglesa. Sale con 0 cuando todo pasa y con 1 cuando algo falla: cabe en una tarea programada. <code>--json</code> para una máquina.</p>
+  </section>
+
+  <section class="letters sender" id="remitente">
+    <h2 class="section-title">Y el correo que recibe</h2>
+    <div class="origin-grid">
+      <div class="origin-text">
+      <h3>Quién le escribe de verdad</h3>
+      <p>El 16 de diciembre, un «InfosAmeli» nos escribió que una suma nos esperaba. El mensaje pasaba todas las comprobaciones: enviado por los servidores reales de una clínica estadounidense cuya cuenta había sido pirateada, firmado, DMARC <code>pass</code>. Y su nombre se escribía <code>lnfosAmeIi</code>: una l por la I, una I por la l.</p>
+      <p><code>facteur sender</code> lee las cabeceras de un mensaje, nunca su cuerpo, y compara el nombre mostrado con el dominio que lo envía de verdad. Avisa cuando el nombre invoca una marca cuyo dominio no es el suyo, cuando la disfraza con letras engañosas, o cuando la dirección está suplantada.</p>
+      </div>
+      <div class="telegram">
+        <p class="telegram-head"><span>TELEGRAMA</span><span>facteur sender message.eml</span></p>
+<pre>From: lnfosAmeIi &lt;contact@m.example.com&gt;
+  receiver.example checked the domain
+  m.example.com: DMARC pass.
+  <i>✗</i> The name imitates Ameli with
+    look-alike letters: lnfosAmeIi.
+  <i>✗</i> Claims to be Ameli, but writes from
+    m.example.com. Ameli writes from
+    ameli.fr, assurance-maladie.fr.</pre>
+      </div>
+    </div>
+    <p class="note"><b>En Apple Mail</b>, una regla «Todos los mensajes» que ejecuta el script <a href="https://github.com/mesa-black/facteur/blob/main/mail/facteur-sender.applescript" target="_blank" rel="noopener"><code>mail/facteur-sender.applescript</code></a> pone en rojo los falsos al llegar. Conoce una veintena de marcas (<a href="https://github.com/mesa-black/facteur/blob/main/brands.txt" target="_blank" rel="noopener"><code>brands.txt</code></a>); <code>--brands=</code> añade las suyas. Una marca desconocida pasa inadvertida: reduce el engaño, no lo elimina. (La salida está en inglés o en francés.)</p>
   </section>
 
   <section class="stamps">

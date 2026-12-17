@@ -16,9 +16,12 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
+	"io/fs"
 	"os"
+	"runtime"
 	"strings"
 
 	"github.com/mesa-black/facteur"
@@ -66,6 +69,9 @@ func main() {
 	}
 	for _, err := range errs {
 		fmt.Fprintf(os.Stderr, "facteur: %v\n", err)
+		if h := hint(err, *lang); h != "" {
+			fmt.Fprintf(os.Stderr, "  → %s\n", h)
+		}
 	}
 	if len(dmarcs) == 0 && len(tlss) == 0 {
 		os.Exit(2)
@@ -118,6 +124,9 @@ func sender(args []string) int {
 		f, err := os.Open(fs.Arg(0))
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "facteur: %v\n", err)
+			if h := hint(err, *lang); h != "" {
+				fmt.Fprintf(os.Stderr, "  → %s\n", h)
+			}
 			return 2
 		}
 		defer f.Close()
@@ -139,6 +148,30 @@ func sender(args []string) int {
 		return 1
 	}
 	return 0
+}
+
+// hint says what a file error usually means, for the two that puzzle people:
+// a ~ that the shell did not expand (quotes), and macOS refusing a terminal
+// the files that Mail saved (Privacy & Security). Empty for the others.
+func hint(err error, lang string) string {
+	var pe *fs.PathError
+	if !errors.As(err, &pe) {
+		return ""
+	}
+	fr := lang == "fr"
+	switch {
+	case errors.Is(err, fs.ErrNotExist) && strings.HasPrefix(pe.Path, "~"):
+		if fr {
+			return "le ~ n'a pas été remplacé par votre dossier : retirez les guillemets autour du chemin, ou écrivez \"$HOME/…\"."
+		}
+		return "the ~ was not replaced by your home folder: remove the quotes around the path, or write \"$HOME/…\"."
+	case errors.Is(err, fs.ErrPermission) && runtime.GOOS == "darwin":
+		if fr {
+			return "macOS refuse ce fichier à votre terminal. Réglages Système › Confidentialité et sécurité › Fichiers et dossiers : autorisez-le, puis relancez-le ; ou copiez les rapports dans un dossier hors de Téléchargements, Documents et Bureau."
+		}
+		return "macOS denies this file to your terminal. System Settings › Privacy & Security › Files and Folders: allow it, then restart it; or copy the reports to a folder outside Downloads, Documents and Desktop."
+	}
+	return ""
 }
 
 func defaultLang() string {
