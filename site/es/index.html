@@ -203,8 +203,8 @@
       <input type="radio" name="os" id="os-windows"><label for="os-windows">Windows</label>
       <div class="slip os-mac">
 <pre><span class="prompt">$</span> f=facteur-darwin-arm64   <span class="comment"># Mac Intel: facteur-darwin-amd64</span>
-<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/$f
-<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.2.0/$f
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.2.0/SHA256SUMS
 <span class="prompt">$</span> shasum -a 256 -c SHA256SUMS --ignore-missing
 <span class="prompt">$</span> gh attestation verify $f --repo mesa-black/facteur
 <span class="prompt">$</span> chmod +x $f &amp;&amp; sudo mv $f /usr/local/bin/facteur
@@ -212,16 +212,16 @@
       </div>
       <div class="slip os-linux">
 <pre><span class="prompt">$</span> f=facteur-linux-amd64   <span class="comment"># ARM: facteur-linux-arm64</span>
-<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/$f
-<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.2.0/$f
+<span class="prompt">$</span> curl -LO https://github.com/mesa-black/facteur/releases/download/v0.2.0/SHA256SUMS
 <span class="prompt">$</span> sha256sum -c SHA256SUMS --ignore-missing
 <span class="prompt">$</span> gh attestation verify $f --repo mesa-black/facteur
 <span class="prompt">$</span> chmod +x $f &amp;&amp; sudo mv $f /usr/local/bin/facteur
 <span class="prompt">$</span> facteur ~/Descargas/*.xml.gz ~/Descargas/*.json.gz</pre>
       </div>
       <div class="slip os-windows">
-<pre><span class="prompt">></span> curl.exe -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/facteur-windows-amd64.exe
-<span class="prompt">></span> curl.exe -LO https://github.com/mesa-black/facteur/releases/download/v0.1.0/SHA256SUMS
+<pre><span class="prompt">></span> curl.exe -LO https://github.com/mesa-black/facteur/releases/download/v0.2.0/facteur-windows-amd64.exe
+<span class="prompt">></span> curl.exe -LO https://github.com/mesa-black/facteur/releases/download/v0.2.0/SHA256SUMS
 <span class="prompt">></span> (Get-FileHash .\facteur-windows-amd64.exe).Hash.ToLower()   <span class="comment"># las dos huellas deben ser idénticas</span>
 <span class="prompt">></span> Select-String facteur-windows-amd64.exe .\SHA256SUMS
 <span class="prompt">></span> gh attestation verify facteur-windows-amd64.exe --repo mesa-black/facteur
