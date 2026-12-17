@@ -4,3 +4,4 @@
 !go.mod
 !*.go
 !cmd/
+!brands.txt

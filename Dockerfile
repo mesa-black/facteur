@@ -27,7 +27,7 @@ RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7 \
 # Not part of the image: the website stage, last, is the default.
 FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS dist-build
 WORKDIR /src
-COPY go.mod *.go ./
+COPY go.mod *.go brands.txt ./
 COPY cmd/ cmd/
 ARG VERSION=dev
 RUN set -e; for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do \
