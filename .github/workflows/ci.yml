@@ -7,6 +7,9 @@ on:
     branches: ['**']
     tags: ['v*']
   pull_request:
+  # A rebuild with nothing to commit: Alpine published a fix for a package of
+  # the image (APK_DAY takes it). Run it on main; the image and deploy follow.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -51,11 +54,12 @@ jobs:
             --no-probe
 
   # ---------------------------------------------------------------- delivery
-  # The website only, and only for a push to main once the checks pass.
+  # The website only, and only for main once the checks pass: a push, or a
+  # rebuild started by hand.
   image:
     name: Image
     needs: [test, cryptography]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     # The repository's default token is read-only; this job alone may write
     # packages, with the run's own GITHUB_TOKEN, which expires with it.
