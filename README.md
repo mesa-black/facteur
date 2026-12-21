@@ -147,7 +147,8 @@ name claims a brand the domain does not belong to, when the provider found the
 address forged (`dmarc=fail`), or when the name shows another address. The
 brands and their domains are in [`brands.txt`](brands.txt); `--brands=file`
 adds yours. A brand it does not know passes unnoticed: it narrows the trick,
-it does not end it. Exit status `1` on an alarm.
+it does not end it. A brand or a domain missing from the list: see
+[`CONTRIBUTING.md`](CONTRIBUTING.md). Exit status `1` on an alarm.
 
 **In Apple Mail**, `make mail` installs Facteur in `~/.local/bin` and a rule
 script in `~/Library/Application Scripts/com.apple.mail`. Then in Mail:
