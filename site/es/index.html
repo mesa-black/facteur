@@ -123,7 +123,7 @@
         <div class="flap" aria-hidden="true"></div>
         <p class="letter-kind">DMARC · RFC 7489</p>
         <h3>Quién escribe en su nombre</h3>
-        <p>Cada servicio de correo que recibe un mensaje «de» su dominio le envía, cada día, la lista de quién lo envió y si estaba firmado. Facteur los agrupa por remitente: su proveedor de correo, su herramienta de boletines y quienes no tienen nada que hacer ahí.</p>
+        <p>Cada servicio de correo que recibe un mensaje «de» su dominio le envía, cada día, la lista de quién lo envió y si estaba firmado. Facteur los agrupa por remitente: su proveedor de correo, su herramienta de boletines y quienes no deberían estar ahí.</p>
         <p class="answer"><b>Le dice:</b> si algo le impide pasar a <code>p=reject</code>, y qué.</p>
       </article>
       <article class="letter">
@@ -160,7 +160,7 @@
 
   → Fix them before enforce.</pre>
     </div>
-    <p class="note">La herramienta habla inglés y francés; la salida de arriba es la inglesa. Sale con 0 cuando todo pasa y con 1 cuando algo falla: cabe en una tarea programada. <code>--json</code> para una máquina.</p>
+    <p class="note">La herramienta habla inglés y francés; la salida de arriba es la inglesa. Devuelve 0 cuando todo pasa y 1 cuando algo falla: encaja en una tarea programada. <code>--json</code> para una máquina.</p>
   </section>
 
   <section class="letters sender" id="remitente">
@@ -190,7 +190,7 @@
     <h2 class="section-title">Lo que no hace</h2>
     <ul>
       <li><span class="rubber">Sin red</span><p>Lee archivos, nada más. Ninguna petición, ningún DNS, ninguna comprobación de actualizaciones que llame a casa.</p></li>
-      <li><span class="rubber">Sin terceros</span><p>Sus informes listan la dirección de todos los que le escriben. Confiarlos a un servicio en línea es justo lo que existe para evitar.</p></li>
+      <li><span class="rubber">Sin terceros</span><p>Sus informes listan la dirección de todos los que le escriben. Confiarlos a un servicio en línea es justo lo que Facteur quiere evitar.</p></li>
       <li><span class="rubber">Sin buzón</span><p>No se conecta a su correo ni guarda ninguna contraseña. Usted le da los adjuntos, o la carpeta que los contiene.</p></li>
     </ul>
   </section>
@@ -230,14 +230,14 @@
       </div>
     </div>
     <p class="note">Un binario por sistema, sin dependencias, en la <a href="https://github.com/mesa-black/facteur/releases" target="_blank" rel="noopener">página de versiones</a>: macOS y Linux (Intel y ARM), Windows. La huella dice que el archivo es el publicado; la atestación, que nuestra cadena lo construyó a partir de la etiqueta de la versión. Con Go: <code>go install github.com/mesa-black/facteur/cmd/facteur@latest</code>.</p>
-    <p class="note">Lee <code>.xml</code>, <code>.json</code>, sus <code>.gz</code> y los <code>.zip</code>, tal como llegan como adjuntos. Un informe enviado dos veces se cuenta una sola; un archivo que pretende descomprimirse en gigabytes se rechaza.</p>
+    <p class="note">Lee <code>.xml</code>, <code>.json</code>, sus <code>.gz</code> y los <code>.zip</code>, tal como llegan como adjuntos. Un informe enviado dos veces se cuenta una sola vez; un archivo que pretende descomprimirse en gigabytes se rechaza.</p>
   </section>
 </main>
 
 <footer class="foot">
   <div class="airmail thin" aria-hidden="true"></div>
   <p>Facteur es una herramienta <a href="https://mesa.black/es/servicios/" target="_blank" rel="noopener">BlackMesa</a>, como <a href="https://github.com/mesa-black/sablier" target="_blank" rel="noopener">Sablier</a>, <a href="https://stellar.mesa.black/?lang=es" target="_blank" rel="noopener">Stellar</a> y <a href="https://capsule.mesa.black/?lang=es" target="_blank" rel="noopener">Capsule</a>. Código fuente bajo licencia MIT en <a href="https://github.com/mesa-black/facteur" target="_blank" rel="noopener">GitHub</a>.</p>
-  <p>Inventario criptográfico de este sitio, firmado y fechado: <a href="../audit/en/report.html" target="_blank" rel="noopener">verificable sin nosotros</a> (en inglés). Señalar un fallo: <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a>.</p>
+  <p>Inventario criptográfico de este sitio, firmado y fechado: <a href="../audit/en/report.html" target="_blank" rel="noopener">verificable sin nosotros</a> (en inglés). Informar de un fallo: <a href="/.well-known/security.txt" target="_blank" rel="noopener">security.txt</a>.</p>
   <p class="etat">Disponibilidad de este sitio en 90 días, medida desde fuera cada cinco minutos y anotada en el <a href="https://registre.mesa.black/" target="_blank" rel="noopener">registro</a>: <a class="etat-bande" href="https://registre.mesa.black/" target="_blank" rel="noopener"><img src="/etat.svg" width="425" height="14" alt="la franja de los últimos 90 días"></a></p>
 </footer>
 
